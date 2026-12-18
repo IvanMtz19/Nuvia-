@@ -158,7 +158,7 @@ export default function RegistroPage() {
                 showPassword ? "Ocultar contraseña" : "Mostrar contraseña"
               }
               onClick={() => setShowPassword((prev) => !prev)}
-              className="absolute inset-y-0 inset-inline-end-0 flex w-11 items-center justify-center text-muted hover:text-ink"
+              className="absolute inset-y-0 end-0 flex w-11 items-center justify-center text-muted hover:text-ink"
             >
               {showPassword ? (
                 <EyeOff className="size-4" aria-hidden="true" />

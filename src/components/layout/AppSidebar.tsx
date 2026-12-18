@@ -345,7 +345,7 @@ export function AppSidebar() {
       ) : null}
 
       {/* Barra lateral fija escritorio (>= lg) */}
-      <aside className="fixed inset-y-0 inset-inline-start-0 z-30 hidden w-64 flex-col bg-forest text-white lg:flex">
+      <aside className="fixed inset-y-0 start-0 z-30 hidden w-64 flex-col bg-forest text-white lg:flex">
         <div className="flex h-16 items-center border-b border-white/10 px-6">
           <Link href="/" className="rounded-lg">
             <NuviaLogo inverted />

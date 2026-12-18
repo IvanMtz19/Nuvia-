@@ -36,6 +36,15 @@ body {
   overflow-x: hidden;
 }
 
+/* Evita zoom automático en Safari iOS al enfocar campos de texto */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
 /* Focus indicator accesible */
 :where(a:any-link, button, input, select, textarea):focus-visible {
   outline: 2px solid var(--nuvia-primary);
