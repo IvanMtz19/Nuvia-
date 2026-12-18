@@ -1,8 +1,6 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Target } from "lucide-react";
-import { PageHeader } from "@/components/layout/PageHeader";
-import { Card } from "@/components/ui/Card";
-import { EmptyState } from "@/components/ui/EmptyState";
+import { GoalsView } from "@/components/metas/GoalsView";
 
 export const metadata: Metadata = {
   title: "Metas de ahorro",
@@ -10,20 +8,12 @@ export const metadata: Metadata = {
 
 export default function MetasPage() {
   return (
-    <>
-      <PageHeader
-        title="Metas de ahorro"
-        subtitle="Define objetivos financieros y sigue su progreso"
-      />
-      <Card>
-        <EmptyState
-          icon={Target}
-          title="Todavía no tienes metas de ahorro"
-          description="Crea objetivos con cantidad meta, monto ahorrado y fecha límite opcional para dar seguimiento claro a tus metas."
-          actionLabel="Volver al inicio"
-          actionHref="/"
-        />
-      </Card>
-    </>
+    <Suspense
+      fallback={
+        <div className="h-64 animate-pulse rounded-2xl border border-border bg-surface" />
+      }
+    >
+      <GoalsView />
+    </Suspense>
   );
 }

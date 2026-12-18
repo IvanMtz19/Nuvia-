@@ -42,8 +42,8 @@ export function ExpenseBreakdownCard({
                   data={data}
                   dataKey="amount"
                   nameKey="categoryName"
-                  innerRadius={52}
-                  outerRadius={78}
+                  innerRadius={54}
+                  outerRadius={80}
                   paddingAngle={3}
                 >
                   {data.map((entry) => (
@@ -54,6 +54,12 @@ export function ExpenseBreakdownCard({
                   formatter={(value) =>
                     formatCurrency(Number(value ?? 0), currency, locale)
                   }
+                  contentStyle={{
+                    backgroundColor: "#FFFFFF",
+                    border: "1px solid #E3E7E4",
+                    borderRadius: "12px",
+                    fontSize: "12px",
+                  }}
                 />
               </PieChart>
             </ResponsiveContainer>

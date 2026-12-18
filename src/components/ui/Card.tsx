@@ -10,7 +10,7 @@ export function Card({ children, className }: CardProps) {
   return (
     <div
       className={cn(
-        "rounded-2xl border border-border bg-surface p-6 shadow-[0_1px_2px_rgba(32,41,35,0.04)]",
+        "rounded-2xl border border-border/90 bg-surface p-5 sm:p-6 shadow-[0_1px_2px_rgba(17,56,45,0.04),0_8px_20px_-10px_rgba(17,56,45,0.06)] transition-[box-shadow,border-color] duration-200",
         className
       )}
     >
@@ -39,12 +39,12 @@ export function CardHeader({
         className
       )}
     >
-      <div>
-        <h2 className="text-base font-semibold tracking-tight text-ink">
+      <div className="min-w-0">
+        <h2 className="text-[15px] font-semibold tracking-tight text-ink">
           {title}
         </h2>
         {description ? (
-          <p className="mt-0.5 text-sm text-muted">{description}</p>
+          <p className="mt-0.5 text-xs sm:text-sm text-muted">{description}</p>
         ) : null}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}

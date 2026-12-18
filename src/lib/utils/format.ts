@@ -19,7 +19,15 @@ export function formatShortDate(
   isoDate: string,
   locale: string = "es-MX"
 ): string {
-  const date = new Date(isoDate);
+  const dateOnlyMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate.trim());
+  const date = dateOnlyMatch
+    ? new Date(
+        Number(dateOnlyMatch[1]),
+        Number(dateOnlyMatch[2]) - 1,
+        Number(dateOnlyMatch[3])
+      )
+    : new Date(isoDate);
+
   if (Number.isNaN(date.getTime())) {
     return isoDate;
   }

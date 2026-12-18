@@ -1,8 +1,6 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import { PiggyBank } from "lucide-react";
-import { PageHeader } from "@/components/layout/PageHeader";
-import { Card } from "@/components/ui/Card";
-import { EmptyState } from "@/components/ui/EmptyState";
+import { BudgetsView } from "@/components/presupuestos/BudgetsView";
 
 export const metadata: Metadata = {
   title: "Presupuestos",
@@ -10,20 +8,12 @@ export const metadata: Metadata = {
 
 export default function PresupuestosPage() {
   return (
-    <>
-      <PageHeader
-        title="Presupuestos"
-        subtitle="Define límites mensuales por categoría y controla tu consumo"
-      />
-      <Card>
-        <EmptyState
-          icon={PiggyBank}
-          title="Sin presupuestos configurados"
-          description="Establece límites mensuales por categoría para recibir alertas visuales cuando te acerques o superes tu presupuesto."
-          actionLabel="Volver al inicio"
-          actionHref="/"
-        />
-      </Card>
-    </>
+    <Suspense
+      fallback={
+        <div className="h-64 animate-pulse rounded-2xl border border-border bg-surface" />
+      }
+    >
+      <BudgetsView />
+    </Suspense>
   );
 }

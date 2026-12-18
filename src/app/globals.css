@@ -1,20 +1,22 @@
 @import "tailwindcss";
 
 :root {
-  --nuvia-bg: #f7f8f6;
+  --nuvia-bg: #f5f6f3;
   --nuvia-surface: #ffffff;
+  --nuvia-forest: #11382d;
   --nuvia-primary: #174c3c;
-  --nuvia-secondary: #72a88a;
-  --nuvia-soft: #eaf3ed;
-  --nuvia-text: #202923;
-  --nuvia-muted: #89918c;
-  --nuvia-expense: #d96b6b;
-  --nuvia-border: #e6eae7;
+  --nuvia-secondary: #6fa386;
+  --nuvia-soft: #eaf2ed;
+  --nuvia-text: #19221c;
+  --nuvia-muted: #6e7872;
+  --nuvia-expense: #c85a5a;
+  --nuvia-border: #e3e7e4;
 }
 
 @theme inline {
   --color-background: var(--nuvia-bg);
   --color-surface: var(--nuvia-surface);
+  --color-forest: var(--nuvia-forest);
   --color-primary: var(--nuvia-primary);
   --color-secondary: var(--nuvia-secondary);
   --color-soft: var(--nuvia-soft);
@@ -31,6 +33,7 @@ body {
   background-color: var(--nuvia-bg);
   color: var(--nuvia-text);
   font-family: var(--font-sans);
+  overflow-x: hidden;
 }
 
 /* Focus indicator accesible */
@@ -47,7 +50,7 @@ body {
   z-index: 50;
   padding: 0.5rem 1rem;
   border-radius: 0.75rem;
-  background-color: var(--nuvia-primary);
+  background-color: var(--nuvia-forest);
   color: #ffffff;
   font-size: 0.875rem;
   font-weight: 500;
@@ -60,4 +63,16 @@ body {
 /* Utilidad para cifras financieras alineadas */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Contención de scroll en diálogos modales nativos */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(17, 56, 45, 0.38);
+  backdrop-filter: blur(3px);
 }

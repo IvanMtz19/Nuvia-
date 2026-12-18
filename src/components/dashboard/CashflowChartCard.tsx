@@ -53,18 +53,18 @@ export function CashflowChartCard({
               <CartesianGrid
                 strokeDasharray="3 3"
                 vertical={false}
-                stroke="#E6EAE7"
+                stroke="#E3E7E4"
               />
               <XAxis
                 dataKey="label"
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: "#89918C", fontSize: 12 }}
+                tick={{ fill: "#6E7872", fontSize: 12 }}
               />
               <YAxis
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: "#89918C", fontSize: 12 }}
+                tick={{ fill: "#6E7872", fontSize: 12 }}
               />
               <Tooltip
                 formatter={(value) =>
@@ -72,21 +72,22 @@ export function CashflowChartCard({
                 }
                 contentStyle={{
                   backgroundColor: "#FFFFFF",
-                  border: "1px solid #E6EAE7",
+                  border: "1px solid #E3E7E4",
                   borderRadius: "12px",
                   fontSize: "12px",
+                  boxShadow: "0 8px 20px -8px rgba(17,56,45,0.12)",
                 }}
               />
               <Bar
                 dataKey="income"
                 name="Ingresos"
-                fill="#174C3C"
+                fill="#11382D"
                 radius={[6, 6, 0, 0]}
               />
               <Bar
                 dataKey="expenses"
                 name="Gastos"
-                fill="#D96B6B"
+                fill="#C85A5A"
                 radius={[6, 6, 0, 0]}
               />
             </BarChart>

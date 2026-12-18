@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
+import { PwaRegister } from "@/components/pwa/PwaManager";
 import "./globals.css";
 
 const inter = Inter({
@@ -20,7 +21,16 @@ export const metadata: Metadata = {
     template: "%s | Nuvia",
   },
   description:
-    "Administra, comprende y mejora tus finanzas personales con claridad y control.",
+    "Administra, proyecta y mejora tus finanzas personales con claridad y control.",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Nuvia",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#174C3C",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -30,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-background text-ink selection:bg-soft selection:text-primary">
+        <PwaRegister />
         {children}
       </body>
     </html>

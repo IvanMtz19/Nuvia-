@@ -9,7 +9,7 @@ export default function AppShellLayout({
 }) {
   return (
     <MotionProvider>
-      <div className="min-h-dvh bg-background text-ink">
+      <div className="min-h-dvh overflow-x-hidden bg-background text-ink">
         <a href="#main-content" className="skip-link">
           Saltar al contenido principal
         </a>
@@ -19,9 +19,11 @@ export default function AppShellLayout({
         <main
           id="main-content"
           tabIndex={-1}
-          className="ps-64 min-h-dvh outline-none"
+          className="pt-14 pb-20 lg:pt-0 lg:pb-0 lg:ps-64 min-h-dvh outline-none"
         >
-          <div className="mx-auto max-w-[1280px] px-8 py-8">{children}</div>
+          <div className="mx-auto max-w-[1280px] px-4 py-5 sm:px-6 lg:px-8 lg:py-8">
+            {children}
+          </div>
         </main>
       </div>
     </MotionProvider>
