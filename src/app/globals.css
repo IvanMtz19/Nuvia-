@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --nuvia-bg: #f7f8f6;
+  --nuvia-surface: #ffffff;
+  --nuvia-primary: #174c3c;
+  --nuvia-secondary: #72a88a;
+  --nuvia-soft: #eaf3ed;
+  --nuvia-text: #202923;
+  --nuvia-muted: #89918c;
+  --nuvia-expense: #d96b6b;
+  --nuvia-border: #e6eae7;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--nuvia-bg);
+  --color-surface: var(--nuvia-surface);
+  --color-primary: var(--nuvia-primary);
+  --color-secondary: var(--nuvia-secondary);
+  --color-soft: var(--nuvia-soft);
+  --color-ink: var(--nuvia-text);
+  --color-muted: var(--nuvia-muted);
+  --color-expense: var(--nuvia-expense);
+  --color-border: var(--nuvia-border);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--nuvia-bg);
+  color: var(--nuvia-text);
+  font-family: var(--font-sans);
+}
+
+/* Focus indicator accesible */
+:where(a:any-link, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--nuvia-primary);
+  outline-offset: 2px;
+}
+
+/* Skip link accesible */
+.skip-link {
+  position: absolute;
+  inset-block-start: -100%;
+  inset-inline-start: 1rem;
+  z-index: 50;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  background-color: var(--nuvia-primary);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+}
+
+/* Utilidad para cifras financieras alineadas */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
