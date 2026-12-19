@@ -220,7 +220,8 @@ export function AppSidebar() {
   return (
     <>
       {/* Barra superior móvil (< lg) */}
-      <header className="fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between border-b border-border-subtle bg-surface/92 px-4 shadow-[var(--shadow-card-flat)] backdrop-blur-md lg:hidden">
+      <header className="fixed inset-x-0 top-0 z-30 flex items-center justify-between border-b border-border-subtle bg-surface px-4 pt-[env(safe-area-inset-top)] shadow-[var(--shadow-card-flat)] lg:hidden">
+        <div className="flex h-14 w-full items-center justify-between">
         <Link
           href="/"
           className="inline-flex min-h-11 items-center rounded-lg"
@@ -252,6 +253,7 @@ export function AppSidebar() {
           >
             <Settings className="size-5" aria-hidden="true" />
           </Link>
+        </div>
         </div>
       </header>
 
@@ -461,7 +463,7 @@ export function AppSidebar() {
                 damping: 36,
                 mass: 0.85,
               }}
-              className="relative z-10 flex w-76 max-w-[85vw] flex-col bg-gradient-to-b from-forest to-forest-deep text-white shadow-2xl"
+              className="relative z-10 flex w-76 max-w-[85vw] flex-col bg-gradient-to-b from-forest to-forest-deep pt-[env(safe-area-inset-top)] text-white shadow-2xl"
             >
               <div className="flex h-14 items-center justify-between border-b border-white/12 px-5">
                 <NuviaLogo inverted />
