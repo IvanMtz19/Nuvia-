@@ -1,5 +1,5 @@
-const CACHE_NAME = "nuvia-shell-v1";
-const SHELL_ASSETS = ["/", "/manifest.webmanifest", "/icons/nuvia-192.svg"];
+const CACHE_NAME = "nuvia-shell-v2";
+const SHELL_ASSETS = ["/manifest.webmanifest", "/icons/nuvia-512.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -26,11 +26,11 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-  // Never cache API routes, auth callbacks, or external Supabase requests
   if (
     url.origin !== self.location.origin ||
     url.pathname.startsWith("/api/") ||
-    url.pathname.startsWith("/auth/")
+    url.pathname.startsWith("/auth/") ||
+    request.mode === "navigate"
   ) {
     return;
   }

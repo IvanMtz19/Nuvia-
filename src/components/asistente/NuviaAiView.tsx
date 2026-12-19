@@ -99,7 +99,7 @@ export function NuviaAiView({ aiLlmEnabled }: { aiLlmEnabled: boolean }) {
       const res = await fetch("/api/ai/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        signal: AbortSignal.timeout(18000),
+        signal: AbortSignal.timeout(25000),
         body: JSON.stringify({
           message: trimmed,
           conversationId: activeConvId,

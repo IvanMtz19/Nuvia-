@@ -125,10 +125,11 @@ async function askGeminiWithTools(params: {
       tools: [{ functionDeclarations: NUVIA_AI_TOOL_DECLARATIONS }],
       generationConfig: {
         temperature: 0.2,
-        maxOutputTokens: 800,
+        maxOutputTokens: 1500,
+        thinkingConfig: { thinkingBudget: 0 },
       },
     },
-    8000
+    12000
   );
 
   const firstParts = firstResp?.candidates?.[0]?.content?.parts ?? [];
@@ -177,10 +178,11 @@ async function askGeminiWithTools(params: {
       ],
       generationConfig: {
         temperature: 0.2,
-        maxOutputTokens: 800,
+        maxOutputTokens: 1500,
+        thinkingConfig: { thinkingBudget: 0 },
       },
     },
-    6000
+    10000
   );
 
   const secondText = secondResp?.candidates?.[0]?.content?.parts
