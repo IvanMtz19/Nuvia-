@@ -49,9 +49,9 @@ export async function sendPushToSubscription(
   supabase: SupabaseClient,
   subscription: PushSubscriptionRecord,
   payload: PushMessagePayload
-): Promise<{ ok: boolean; expired?: boolean }> {
+): Promise<{ ok: boolean; expired?: boolean; error?: string; statusCode?: number }> {
   if (!ensureVapidInitialized()) {
-    return { ok: false };
+    return { ok: false, error: "Claves VAPID no configuradas." };
   }
 
   try {
@@ -72,16 +72,22 @@ export async function sendPushToSubscription(
       typeof err === "object" && err !== null && "statusCode" in err
         ? Number((err as { statusCode?: number }).statusCode)
         : undefined;
+    const message =
+      err instanceof Error
+        ? err.message
+        : typeof err === "object" && err !== null && "body" in err
+          ? String((err as { body?: unknown }).body)
+          : "Error desconocido al enviar push";
 
     if (statusCode === 404 || statusCode === 410) {
       await supabase
         .from("push_subscriptions")
         .delete()
         .eq("id", subscription.id);
-      return { ok: false, expired: true };
+      return { ok: false, expired: true, statusCode, error: message };
     }
 
-    return { ok: false };
+    return { ok: false, statusCode, error: message };
   }
 }
 

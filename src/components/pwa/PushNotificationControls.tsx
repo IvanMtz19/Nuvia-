@@ -22,6 +22,25 @@ function urlBase64ToUint8Array(base64String: string): Uint8Array<ArrayBuffer> {
   return outputArray;
 }
 
+async function getSwRegistrationWithTimeout(
+  timeoutMs = 3000
+): Promise<ServiceWorkerRegistration | null> {
+  const existing = await navigator.serviceWorker.getRegistration();
+  if (existing?.active) return existing;
+
+  const regPromise = (async () => {
+    const reg = existing ?? (await navigator.serviceWorker.register("/sw.js"));
+    if (reg.active) return reg;
+    return await navigator.serviceWorker.ready;
+  })();
+
+  const timeoutPromise = new Promise<null>((resolve) => {
+    window.setTimeout(() => resolve(null), timeoutMs);
+  });
+
+  return Promise.race([regPromise, timeoutPromise]);
+}
+
 export function PushNotificationControls({
   compact = false,
 }: {
@@ -68,11 +87,11 @@ export function PushNotificationControls({
 
       try {
         const [reg, statusRes] = await Promise.all([
-          navigator.serviceWorker.ready,
+          getSwRegistrationWithTimeout(3000),
           fetch("/api/push/subscribe", { cache: "no-store" }),
         ]);
 
-        const sub = await reg.pushManager.getSubscription();
+        const sub = reg ? await reg.pushManager.getSubscription() : null;
         const status = statusRes.ok
           ? ((await statusRes.json()) as PushStatusResponse)
           : null;
@@ -127,7 +146,12 @@ export function PushNotificationControls({
         return;
       }
 
-      const reg = await navigator.serviceWorker.ready;
+      const reg = await getSwRegistrationWithTimeout(6000);
+      if (!reg) {
+        throw new Error(
+          "El service worker aún no está listo. Recarga la página e intenta de nuevo."
+        );
+      }
       let subscription = await reg.pushManager.getSubscription();
       if (!subscription) {
         subscription = await reg.pushManager.subscribe({
@@ -169,8 +193,10 @@ export function PushNotificationControls({
     setBusy(true);
     setFeedback(null);
     try {
-      const reg = await navigator.serviceWorker.ready;
-      const subscription = await reg.pushManager.getSubscription();
+      const reg = await getSwRegistrationWithTimeout(4000);
+      const subscription = reg
+        ? await reg.pushManager.getSubscription()
+        : null;
       const endpoint = subscription?.endpoint;
       if (subscription) {
         await subscription.unsubscribe();
@@ -212,7 +238,9 @@ export function PushNotificationControls({
       };
 
       if (!res.ok) {
-        throw new Error(json.error ?? "No se pudo enviar la notificación.");
+        throw new Error(
+          json.error ?? `No se pudo enviar la notificación (HTTP ${res.status}).`
+        );
       }
 
       if (mode === "sync") {

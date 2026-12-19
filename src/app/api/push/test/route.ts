@@ -66,6 +66,8 @@ export async function POST(request: Request) {
   }
 
   let delivered = 0;
+  let lastError: string | undefined;
+  let lastStatus: number | undefined;
   for (const sub of subs as PushSubscriptionRecord[]) {
     const res = await sendPushToSubscription(supabase, sub, {
       title: "Nuvia — Notificaciones activas",
@@ -73,14 +75,20 @@ export async function POST(request: Request) {
       url: "/notificaciones",
       tag: "nuvia-test-push",
     });
-    if (res.ok) delivered += 1;
+    if (res.ok) {
+      delivered += 1;
+    } else {
+      lastError = res.error;
+      lastStatus = res.statusCode;
+    }
   }
 
   if (delivered === 0) {
     return NextResponse.json(
       {
-        error:
-          "No se pudo entregar la notificación. Vuelve a activar las notificaciones en este dispositivo.",
+        error: lastError
+          ? `No se pudo entregar (${lastStatus ?? "error"}): ${lastError}`
+          : "No se pudo entregar la notificación. Vuelve a activar las notificaciones en este dispositivo.",
       },
       { status: 502 }
     );
