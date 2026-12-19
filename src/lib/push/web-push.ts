@@ -19,11 +19,23 @@ export interface PushMessagePayload {
   tag?: string;
 }
 
+function normalizeVapidKey(raw: string | undefined): string {
+  if (!raw) return "";
+  return raw
+    .trim()
+    .replace(/^["']|["']$/g, "")
+    .replace(/\s+/g, "")
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/g, "");
+}
+
 export function getVapidConfig() {
-  const publicKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY?.trim() ?? "";
-  const privateKey = process.env.VAPID_PRIVATE_KEY?.trim() ?? "";
+  const publicKey = normalizeVapidKey(process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY);
+  const privateKey = normalizeVapidKey(process.env.VAPID_PRIVATE_KEY);
   const subject =
-    process.env.VAPID_SUBJECT?.trim() || "mailto:hola@nuvia.app";
+    process.env.VAPID_SUBJECT?.trim().replace(/^["']|["']$/g, "") ||
+    "mailto:hola@nuvia.app";
 
   return {
     publicKey,
