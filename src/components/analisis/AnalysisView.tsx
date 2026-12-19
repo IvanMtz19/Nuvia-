@@ -33,6 +33,7 @@ import { Card, CardHeader } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { CashflowChartCard } from "@/components/dashboard/CashflowChartCard";
 import { ExpenseBreakdownCard } from "@/components/dashboard/ExpenseBreakdownCard";
+import { FadeIn } from "@/components/ui/MotionPrimitives";
 
 export function AnalysisView() {
   const { data, loading, error } = useFinanceWorkspace();
@@ -153,84 +154,86 @@ export function AnalysisView() {
           />
         </Card>
       ) : (
-        <div className="space-y-6">
+        <div className="space-y-5">
           {/* KPIs de análisis */}
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
-            <Card className="p-5">
-              <p className="text-xs font-medium text-muted">
-                Tasa de ahorro del mes
-              </p>
-              <p
-                className={cn(
-                  "mt-2 text-2xl font-semibold tabular-nums",
-                  report.savingsRatePct !== null && report.savingsRatePct < 0
-                    ? "text-expense"
-                    : "text-primary"
-                )}
-              >
-                {report.savingsRatePct !== null
-                  ? `${report.savingsRatePct}%`
-                  : "N/D"}
-              </p>
-              <p className="mt-1 text-xs text-muted">
-                Balance: {formatCurrency(summary.monthlyBalance, currency, locale)}
-              </p>
-            </Card>
+          <FadeIn delay={0.04}>
+            <div className="grid grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-4">
+              <Card elevation="tinted" className="p-4 sm:p-5">
+                <p className="text-xs font-medium text-muted">
+                  Tasa de ahorro del mes
+                </p>
+                <p
+                  className={cn(
+                    "font-display mt-2 text-2xl font-bold tabular-nums",
+                    report.savingsRatePct !== null && report.savingsRatePct < 0
+                      ? "text-expense"
+                      : "text-primary"
+                  )}
+                >
+                  {report.savingsRatePct !== null
+                    ? `${report.savingsRatePct}%`
+                    : "N/D"}
+                </p>
+                <p className="mt-1 text-xs tabular-nums text-muted">
+                  Balance: {formatCurrency(summary.monthlyBalance, currency, locale)}
+                </p>
+              </Card>
 
-            <Card className="p-5">
-              <p className="text-xs font-medium text-muted">
-                Proyección de gasto mensual
-              </p>
-              <p className="mt-2 text-2xl font-semibold tabular-nums text-ink">
-                {report.projectedMonthExpenses !== null
-                  ? formatCurrency(
-                      report.projectedMonthExpenses,
-                      currency,
-                      locale
-                    )
-                  : "N/D"}
-              </p>
-              <p className="mt-1 text-xs text-muted">
-                Al ritmo diario actual del mes
-              </p>
-            </Card>
+              <Card elevation="base" className="p-4 sm:p-5">
+                <p className="text-xs font-medium text-muted">
+                  Gasto mensual estimado
+                </p>
+                <p className="font-display mt-2 text-2xl font-bold tabular-nums text-ink">
+                  {report.projectedMonthExpenses !== null
+                    ? formatCurrency(
+                        report.projectedMonthExpenses,
+                        currency,
+                        locale
+                      )
+                    : "N/D"}
+                </p>
+                <p className="mt-1 text-xs text-muted">
+                  Al ritmo diario actual
+                </p>
+              </Card>
 
-            <Card className="p-5">
-              <p className="text-xs font-medium text-muted">
-                Gastos recurrentes detectados
-              </p>
-              <p className="mt-2 text-2xl font-semibold tabular-nums text-ink">
-                {formatCurrency(report.monthlyRecurringTotal, currency, locale)}
-              </p>
-              <p className="mt-1 text-xs text-muted">
-                {report.recurringExpenses.length}{" "}
-                {report.recurringExpenses.length === 1
-                  ? "patrón detectado"
-                  : "patrones detectados"}
-              </p>
-            </Card>
+              <Card elevation="base" className="p-4 sm:p-5">
+                <p className="text-xs font-medium text-muted">
+                  Recurrentes detectados
+                </p>
+                <p className="font-display mt-2 text-2xl font-bold tabular-nums text-ink">
+                  {formatCurrency(report.monthlyRecurringTotal, currency, locale)}
+                </p>
+                <p className="mt-1 text-xs text-muted">
+                  {report.recurringExpenses.length}{" "}
+                  {report.recurringExpenses.length === 1
+                    ? "patrón"
+                    : "patrones"}
+                </p>
+              </Card>
 
-            <Card className="p-5">
-              <p className="text-xs font-medium text-muted">
-                Gastos hormiga del mes
-              </p>
-              <p className="mt-2 text-2xl font-semibold tabular-nums text-expense">
-                {formatCurrency(
-                  report.antExpenses.totalAmount,
-                  currency,
-                  locale
-                )}
-              </p>
-              <p className="mt-1 text-xs text-muted">
-                {report.antExpenses.count} compras ≤{" "}
-                {formatCurrency(
-                  report.antExpenses.thresholdAmount,
-                  currency,
-                  locale
-                )}
-              </p>
-            </Card>
-          </div>
+              <Card elevation="warm" className="p-4 sm:p-5">
+                <p className="text-xs font-medium text-muted">
+                  Gastos hormiga del mes
+                </p>
+                <p className="font-display mt-2 text-2xl font-bold tabular-nums text-expense">
+                  {formatCurrency(
+                    report.antExpenses.totalAmount,
+                    currency,
+                    locale
+                  )}
+                </p>
+                <p className="mt-1 text-xs tabular-nums text-muted">
+                  {report.antExpenses.count} compras ≤{" "}
+                  {formatCurrency(
+                    report.antExpenses.thresholdAmount,
+                    currency,
+                    locale
+                  )}
+                </p>
+              </Card>
+            </div>
+          </FadeIn>
 
           {/* Insights automáticos */}
           {report.insights.length > 0 ? (

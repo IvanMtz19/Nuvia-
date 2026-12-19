@@ -4,21 +4,19 @@ import { useMemo } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
+  ArrowRight,
+  BarChart3,
   Bell,
   CalendarClock,
   CheckCircle2,
   Plus,
-  TrendingUp,
   Wallet,
 } from "lucide-react";
 import {
-  buildCategoryExpenseBreakdown,
-  buildMonthlyCashflowSeries,
   calculateAccountBalance,
   calculateBudgetStatus,
   calculateDashboardSummary,
 } from "@/lib/domain/finance";
-import { buildFinancialProjections } from "@/lib/domain/projections";
 import { buildSmartNotifications } from "@/lib/domain/notifications";
 import type { NotificationStatus } from "@/lib/domain/types";
 import { useFinanceWorkspace } from "@/lib/data/useFinanceWorkspace";
@@ -28,8 +26,6 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SummaryMetricsGrid } from "@/components/dashboard/SummaryMetricsGrid";
-import { CashflowChartCard } from "@/components/dashboard/CashflowChartCard";
-import { ExpenseBreakdownCard } from "@/components/dashboard/ExpenseBreakdownCard";
 import { RecentTransactionsCard } from "@/components/dashboard/RecentTransactionsCard";
 import { ActiveGoalsCard } from "@/components/dashboard/ActiveGoalsCard";
 import { FadeIn } from "@/components/ui/MotionPrimitives";
@@ -67,16 +63,6 @@ export function DashboardView() {
     [accounts, transactions, savingsGoals, referenceDate, transfers]
   );
 
-  const cashflowSeries = useMemo(
-    () => buildMonthlyCashflowSeries(transactions, locale),
-    [transactions, locale]
-  );
-
-  const expenseBreakdown = useMemo(
-    () => buildCategoryExpenseBreakdown(transactions, categories, referenceDate),
-    [transactions, categories, referenceDate]
-  );
-
   const activeAccountsWithBalance = useMemo(
     () =>
       accounts
@@ -102,20 +88,6 @@ export function DashboardView() {
       .filter((st) => st.isNearLimit || st.isExceeded)
       .sort((a, b) => b.percentage - a.percentage);
   }, [budgets, categories, referenceDate, transactions]);
-
-  const projections = useMemo(
-    () =>
-      buildFinancialProjections({
-        accounts,
-        transactions,
-        savingsGoals,
-        transfers,
-        monthsAhead: 3,
-        referenceDate,
-        locale,
-      }),
-    [accounts, transactions, savingsGoals, transfers, referenceDate, locale]
-  );
 
   const smartAlerts = useMemo(() => {
     if (!data) return [];
@@ -288,23 +260,6 @@ export function DashboardView() {
             <>
               <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
                 <FadeIn delay={0.08} className="lg:col-span-7">
-                  <CashflowChartCard
-                    data={cashflowSeries}
-                    currency={currency}
-                    locale={locale}
-                  />
-                </FadeIn>
-                <FadeIn delay={0.12} className="lg:col-span-5">
-                  <ExpenseBreakdownCard
-                    data={expenseBreakdown}
-                    currency={currency}
-                    locale={locale}
-                  />
-                </FadeIn>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
-                <FadeIn delay={0.16} className="lg:col-span-7">
                   <RecentTransactionsCard
                     transactions={transactions}
                     accounts={accounts}
@@ -313,7 +268,7 @@ export function DashboardView() {
                     locale={locale}
                   />
                 </FadeIn>
-                <FadeIn delay={0.2} className="lg:col-span-5">
+                <FadeIn delay={0.12} className="lg:col-span-5">
                   <ActiveGoalsCard
                     goals={savingsGoals}
                     savedBalance={summary.savedBalance}
@@ -324,7 +279,7 @@ export function DashboardView() {
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
-                <FadeIn delay={0.24} className="lg:col-span-5">
+                <FadeIn delay={0.16} className="lg:col-span-5">
                   <Card elevation="subtle" className="flex h-full flex-col">
                     <CardHeader
                       title="Saldos de cuentas"
@@ -365,7 +320,7 @@ export function DashboardView() {
                   </Card>
                 </FadeIn>
 
-                <FadeIn delay={0.28} className="lg:col-span-7">
+                <FadeIn delay={0.2} className="lg:col-span-7">
                   <Card elevation="base" className="flex h-full flex-col">
                     <CardHeader
                       title="Alertas de presupuestos"
@@ -447,100 +402,86 @@ export function DashboardView() {
             </>
           )}
 
-          {(prefs?.showProjectionsOnDashboard && projections.hasEnoughData) ||
-          (prefs?.showSmartAlertsOnDashboard && smartAlerts.length > 0) ? (
-            <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
-              {prefs?.showProjectionsOnDashboard &&
-              projections.hasEnoughData ? (
-                <FadeIn delay={0.32} className="lg:col-span-6">
-                  <Card elevation="tinted" className="flex h-full flex-col">
-                    <CardHeader
-                      title="Proyección a 3 meses"
-                      description={`Ritmo neto promedio: ${formatCurrency(projections.averageMonthlyNet, currency, locale)}/mes`}
-                      action={
-                        <Link
-                          href="/analisis"
-                          className="inline-flex min-h-8 items-center rounded-full bg-surface px-3 py-1 text-xs font-semibold text-primary shadow-[var(--shadow-card-flat)] transition-colors hover:bg-primary hover:text-white"
-                        >
-                          Ver análisis
-                        </Link>
-                      }
-                    />
-                    <ul className="space-y-2.5">
-                      {projections.points.map((pt) => (
-                        <li
-                          key={pt.monthKey}
-                          className="flex items-center justify-between rounded-xl bg-surface/85 px-3.5 py-2.5 text-sm shadow-[var(--shadow-card-flat)]"
-                        >
-                          <span className="flex items-center gap-2 font-semibold capitalize text-ink">
-                            <TrendingUp
-                              className="size-4 text-primary"
-                              aria-hidden="true"
-                            />
-                            {pt.label}
-                          </span>
-                          <span className="font-display font-bold tracking-normal tabular-nums text-primary">
-                            {formatCurrency(
-                              pt.projectedNetWorth,
-                              currency,
-                              locale
-                            )}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </Card>
-                </FadeIn>
-              ) : null}
+          <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
+            {prefs?.showSmartAlertsOnDashboard && smartAlerts.length > 0 ? (
+              <FadeIn delay={0.24} className="lg:col-span-7">
+                <Card elevation="raised" className="flex h-full flex-col">
+                  <CardHeader
+                    title="Notificaciones inteligentes"
+                    description="Alertas activas que requieren tu atención"
+                    action={
+                      <Link
+                        href="/notificaciones"
+                        className="inline-flex min-h-8 items-center rounded-full bg-soft px-3 py-1 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-white"
+                      >
+                        Ver todas ({smartAlerts.length})
+                      </Link>
+                    }
+                  />
+                  <ul className="space-y-2.5">
+                    {smartAlerts.slice(0, 3).map((alert) => (
+                      <li
+                        key={alert.key}
+                        className="flex items-start gap-3 rounded-[var(--radius-card-sm)] border border-border-subtle bg-elevated p-3.5 text-sm"
+                      >
+                        <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-soft text-primary">
+                          <Bell className="size-4" aria-hidden="true" />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <p className="font-semibold text-ink">
+                            {alert.title}
+                          </p>
+                          <p className="mt-0.5 text-xs leading-relaxed text-muted">
+                            {alert.message}
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              </FadeIn>
+            ) : null}
 
-              {prefs?.showSmartAlertsOnDashboard && smartAlerts.length > 0 ? (
-                <FadeIn
-                  delay={0.36}
-                  className={
-                    prefs?.showProjectionsOnDashboard &&
-                    projections.hasEnoughData
-                      ? "lg:col-span-6"
-                      : "lg:col-span-12"
-                  }
+            {transactions.length > 0 ? (
+              <FadeIn
+                delay={0.28}
+                className={
+                  prefs?.showSmartAlertsOnDashboard && smartAlerts.length > 0
+                    ? "lg:col-span-5"
+                    : "lg:col-span-12"
+                }
+              >
+                <Card
+                  elevation="tinted"
+                  className="flex h-full flex-col justify-between gap-4"
                 >
-                  <Card elevation="raised" className="flex h-full flex-col">
-                    <CardHeader
-                      title="Notificaciones inteligentes"
-                      description="Alertas activas que requieren tu atención"
-                      action={
-                        <Link
-                          href="/notificaciones"
-                          className="inline-flex min-h-8 items-center rounded-full bg-soft px-3 py-1 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-white"
-                        >
-                          Ver todas ({smartAlerts.length})
-                        </Link>
-                      }
-                    />
-                    <ul className="space-y-2.5">
-                      {smartAlerts.slice(0, 3).map((alert) => (
-                        <li
-                          key={alert.key}
-                          className="flex items-start gap-3 rounded-[var(--radius-card-sm)] border border-border-subtle bg-elevated p-3.5 text-sm"
-                        >
-                          <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-soft text-primary">
-                            <Bell className="size-4" aria-hidden="true" />
-                          </span>
-                          <div className="min-w-0 flex-1">
-                            <p className="font-semibold text-ink">
-                              {alert.title}
-                            </p>
-                            <p className="mt-0.5 text-xs leading-relaxed text-muted">
-                              {alert.message}
-                            </p>
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  </Card>
-                </FadeIn>
-              ) : null}
-            </div>
-          ) : null}
+                  <div className="flex items-start gap-3">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-surface text-primary shadow-[var(--shadow-card-flat)]">
+                      <BarChart3 className="size-5" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h2 className="font-display text-base font-semibold text-ink">
+                        Gráficas, tendencias y proyecciones
+                      </h2>
+                      <p className="mt-0.5 text-xs leading-relaxed text-muted">
+                        Consulta tu flujo de 6 meses, distribución por categoría,
+                        gastos hormiga y proyección a 3 meses en Análisis.
+                      </p>
+                    </div>
+                  </div>
+                  <div>
+                    <Link
+                      href="/analisis"
+                      className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-white shadow-[var(--shadow-card-flat)] transition-colors hover:bg-forest"
+                    >
+                      <span>Ir a Análisis</span>
+                      <ArrowRight className="size-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </Card>
+              </FadeIn>
+            ) : null}
+          </div>
         </div>
       )}
     </>
