@@ -20,7 +20,7 @@ export default function AppShellLayout({
         <main
           id="main-content"
           tabIndex={-1}
-          className="min-h-dvh pt-[calc(3.5rem+env(safe-area-inset-top))] pb-[calc(6rem+env(safe-area-inset-bottom))] outline-none lg:ps-64 lg:pt-0 lg:pb-0"
+          className="min-h-dvh pt-[env(safe-area-inset-top)] pb-[calc(6rem+env(safe-area-inset-bottom))] outline-none lg:ps-64 lg:pt-0 lg:pb-0"
         >
           <AppEntrance>
             <div className="mx-auto max-w-[1280px] px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6">

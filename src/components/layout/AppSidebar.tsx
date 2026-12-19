@@ -219,43 +219,33 @@ export function AppSidebar() {
 
   return (
     <>
-      {/* Barra superior móvil (< lg) */}
-      <header className="fixed inset-x-0 top-0 z-30 flex items-center justify-between border-b border-border-subtle bg-surface px-4 pt-[env(safe-area-inset-top)] shadow-[var(--shadow-card-flat)] lg:hidden">
-        <div className="flex h-14 w-full items-center justify-between">
+      {/* Botones superiores móviles (< lg) sin barra blanca */}
+      <div className="fixed top-[calc(0.55rem+env(safe-area-inset-top))] right-3 z-30 flex items-center gap-1 lg:hidden">
         <Link
-          href="/"
-          className="inline-flex min-h-11 items-center rounded-lg"
+          href="/notificaciones"
+          aria-label="Notificaciones"
+          className={cn(
+            "flex size-10 items-center justify-center rounded-full transition-colors",
+            pathname.startsWith("/notificaciones")
+              ? "bg-soft text-primary"
+              : "text-muted hover:bg-surface/80 hover:text-ink"
+          )}
         >
-          <NuviaLogo />
+          <Bell className="size-5" aria-hidden="true" />
         </Link>
-        <div className="flex items-center gap-0.5">
-          <Link
-            href="/notificaciones"
-            aria-label="Notificaciones"
-            className={cn(
-              "flex size-11 items-center justify-center rounded-xl transition-colors",
-              pathname.startsWith("/notificaciones")
-                ? "bg-soft text-primary"
-                : "text-muted hover:bg-background hover:text-ink"
-            )}
-          >
-            <Bell className="size-5" aria-hidden="true" />
-          </Link>
-          <Link
-            href="/configuracion"
-            aria-label="Configuración"
-            className={cn(
-              "flex size-11 items-center justify-center rounded-xl transition-colors",
-              pathname.startsWith("/configuracion")
-                ? "bg-soft text-primary"
-                : "text-muted hover:bg-background hover:text-ink"
-            )}
-          >
-            <Settings className="size-5" aria-hidden="true" />
-          </Link>
-        </div>
-        </div>
-      </header>
+        <Link
+          href="/configuracion"
+          aria-label="Configuración"
+          className={cn(
+            "flex size-10 items-center justify-center rounded-full transition-colors",
+            pathname.startsWith("/configuracion")
+              ? "bg-soft text-primary"
+              : "text-muted hover:bg-surface/80 hover:text-ink"
+          )}
+        >
+          <Settings className="size-5" aria-hidden="true" />
+        </Link>
+      </div>
 
       {/* Backdrop y menú flotante de acciones rápidas del botón central + */}
       <AnimatePresence>
