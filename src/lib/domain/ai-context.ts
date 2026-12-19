@@ -37,11 +37,15 @@ export interface FinancialContextSnapshot {
   projections: FinancialProjectionReport;
   activeAlerts: SmartNotification[];
   accounts: Array<{
+    id: string;
     name: string;
     type: Account["type"];
     currentBalance: number;
   }>;
+  expenseCategories: string[];
+  incomeCategories: string[];
   budgets: Array<{
+    id: string;
     categoryName: string;
     limitAmount: number;
     spent: number;
@@ -50,18 +54,28 @@ export interface FinancialContextSnapshot {
     isExceeded: boolean;
   }>;
   recentTransactions: Array<{
+    id: string;
     description: string;
     type: Transaction["type"];
     amount: number;
     occurredOn: string;
   }>;
+  recentTransfers: Array<{
+    id: string;
+    fromAccount: string;
+    toAccount: string;
+    amount: number;
+    transferredOn: string;
+  }>;
   goals: Array<{
+    id: string;
     name: string;
     targetAmount: number;
     currentAmount: number;
     deadline: string | null;
   }>;
   recurringRules: Array<{
+    id: string;
     description: string;
     type: Transaction["type"];
     amount: number;
@@ -100,10 +114,13 @@ export function buildFinancialContextSnapshot(params: {
   const activeAccounts = params.accounts
     .filter((a) => !a.isArchived)
     .map((a) => ({
+      id: a.id,
       name: a.name,
       type: a.type,
       currentBalance: calculateAccountBalance(a, params.transactions, transfers),
     }));
+
+  const accountNameMap = new Map(params.accounts.map((a) => [a.id, a.name]));
 
   const monthPrefix = `${referenceDate.getFullYear()}-${String(
     referenceDate.getMonth() + 1
@@ -119,6 +136,7 @@ export function buildFinancialContextSnapshot(params: {
         categoryMap.get(b.categoryId) ?? null
       );
       return {
+        id: b.id,
         categoryName: st.category?.name ?? "Categoría",
         limitAmount: b.limitAmount,
         spent: st.spent,
@@ -132,10 +150,22 @@ export function buildFinancialContextSnapshot(params: {
     .sort((a, b) => b.occurredOn.localeCompare(a.occurredOn))
     .slice(0, 20)
     .map((tx) => ({
+      id: tx.id,
       description: tx.description,
       type: tx.type,
       amount: tx.amount,
       occurredOn: tx.occurredOn,
+    }));
+
+  const recentTransfers = [...transfers]
+    .sort((a, b) => b.transferredOn.localeCompare(a.transferredOn))
+    .slice(0, 10)
+    .map((tr) => ({
+      id: tr.id,
+      fromAccount: accountNameMap.get(tr.fromAccountId) ?? "Origen",
+      toAccount: accountNameMap.get(tr.toAccountId) ?? "Destino",
+      amount: tr.amount,
+      transferredOn: tr.transferredOn,
     }));
 
   const activeGoals = params.savingsGoals.filter((g) => !g.isCompleted);
@@ -185,9 +215,17 @@ export function buildFinancialContextSnapshot(params: {
     projections,
     activeAlerts,
     accounts: activeAccounts,
+    expenseCategories: params.categories
+      .filter((c) => c.type === "expense")
+      .map((c) => c.name),
+    incomeCategories: params.categories
+      .filter((c) => c.type === "income")
+      .map((c) => c.name),
     budgets: currentBudgets,
     recentTransactions,
+    recentTransfers,
     goals: activeGoals.map((g) => ({
+      id: g.id,
       name: g.name,
       targetAmount: g.targetAmount,
       currentAmount: g.currentAmount,
@@ -196,6 +234,7 @@ export function buildFinancialContextSnapshot(params: {
     recurringRules: (params.recurringRules ?? [])
       .filter((r) => r.isActive)
       .map((r) => ({
+        id: r.id,
         description: r.description,
         type: r.type,
         amount: r.amount,
