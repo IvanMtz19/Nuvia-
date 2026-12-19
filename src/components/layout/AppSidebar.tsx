@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowLeftRight,
   BarChart3,
@@ -133,7 +134,7 @@ export function AppSidebar() {
   const renderNavLinks = () => (
     <nav
       aria-label="Navegación principal"
-      className="flex-1 space-y-5 overflow-y-auto px-3 py-5 [scrollbar-gutter:stable]"
+      className="no-scrollbar flex-1 space-y-5 overflow-y-auto px-3 py-5"
     >
       {NAV_GROUPS.map((group) => (
         <div key={group.label}>
@@ -255,61 +256,71 @@ export function AppSidebar() {
       </header>
 
       {/* Backdrop y menú flotante de acciones rápidas del botón central + */}
-      {quickActionsOpen ? (
-        <div className="fixed inset-0 z-40 lg:hidden">
-          <button
-            type="button"
-            aria-label="Cerrar menú rápido"
-            onClick={() => setQuickActionsOpen(false)}
-            className="fixed inset-0 bg-forest-deep/45 backdrop-blur-[2px]"
-          />
-          <div
-            role="menu"
-            aria-label="Acciones rápidas"
-            className="fixed inset-x-4 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-10 mx-auto max-w-sm rounded-[var(--radius-card)] border border-border-subtle bg-surface p-2 shadow-[var(--shadow-card-elevated)]"
-          >
-            <button
+      <AnimatePresence>
+        {quickActionsOpen ? (
+          <div className="fixed inset-0 z-40 lg:hidden">
+            <motion.button
               type="button"
-              role="menuitem"
-              onClick={() => handleQuickAction("movimiento")}
-              className="flex min-h-14 w-full items-center gap-3.5 rounded-[var(--radius-card-sm)] px-3.5 py-2.5 text-left transition-colors hover:bg-soft/70 active:bg-soft"
+              aria-label="Cerrar menú rápido"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              onClick={() => setQuickActionsOpen(false)}
+              className="fixed inset-0 bg-forest-deep/45 backdrop-blur-[2px]"
+            />
+            <motion.div
+              role="menu"
+              aria-label="Acciones rápidas"
+              initial={{ opacity: 0, y: 12, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 10, scale: 0.96 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed inset-x-4 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-10 mx-auto max-w-sm rounded-[var(--radius-card)] border border-border-subtle bg-surface p-2 shadow-[var(--shadow-card-elevated)]"
             >
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-white shadow-[var(--shadow-card-flat)]">
-                <ArrowLeftRight className="size-4.5" aria-hidden="true" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="font-display block text-sm font-semibold text-ink">
-                  Registrar movimiento
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => handleQuickAction("movimiento")}
+                className="flex min-h-14 w-full items-center gap-3.5 rounded-[var(--radius-card-sm)] px-3.5 py-2.5 text-left transition-colors hover:bg-soft/70 active:bg-soft"
+              >
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-white shadow-[var(--shadow-card-flat)]">
+                  <ArrowLeftRight className="size-4.5" aria-hidden="true" />
                 </span>
-                <span className="block text-xs text-muted">
-                  Ingreso o gasto manual
+                <span className="min-w-0 flex-1">
+                  <span className="font-display block text-sm font-semibold text-ink">
+                    Registrar movimiento
+                  </span>
+                  <span className="block text-xs text-muted">
+                    Ingreso o gasto manual
+                  </span>
                 </span>
-              </span>
-            </button>
+              </button>
 
-            <div className="mx-3 my-1 h-px bg-border-subtle" />
+              <div className="mx-3 my-1 h-px bg-border-subtle" />
 
-            <button
-              type="button"
-              role="menuitem"
-              onClick={() => handleQuickAction("periodico")}
-              className="flex min-h-14 w-full items-center gap-3.5 rounded-[var(--radius-card-sm)] px-3.5 py-2.5 text-left transition-colors hover:bg-warm-soft/80 active:bg-warm-soft"
-            >
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-warm-soft text-warm-ink">
-                <CalendarClock className="size-4.5" aria-hidden="true" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="font-display block text-sm font-semibold text-ink">
-                  Programar periódico
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => handleQuickAction("periodico")}
+                className="flex min-h-14 w-full items-center gap-3.5 rounded-[var(--radius-card-sm)] px-3.5 py-2.5 text-left transition-colors hover:bg-warm-soft/80 active:bg-warm-soft"
+              >
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-warm-soft text-warm-ink">
+                  <CalendarClock className="size-4.5" aria-hidden="true" />
                 </span>
-                <span className="block text-xs text-muted">
-                  Sueldo, renta o pago fijo
+                <span className="min-w-0 flex-1">
+                  <span className="font-display block text-sm font-semibold text-ink">
+                    Programar periódico
+                  </span>
+                  <span className="block text-xs text-muted">
+                    Sueldo, renta o pago fijo
+                  </span>
                 </span>
-              </span>
-            </button>
+              </button>
+            </motion.div>
           </div>
-        </div>
-      ) : null}
+        ) : null}
+      </AnimatePresence>
 
       {/* Barra inferior tipo App Móvil (< lg) con botón central flotante */}
       <nav
@@ -424,34 +435,51 @@ export function AppSidebar() {
       </nav>
 
       {/* Drawer móvil "Más" */}
-      {mobileOpen ? (
-        <div
-          className="fixed inset-0 z-50 flex lg:hidden"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Menú completo de Nuvia"
-        >
+      <AnimatePresence>
+        {mobileOpen ? (
           <div
-            className="fixed inset-0 bg-forest-deep/50 backdrop-blur-[2px]"
-            onClick={() => setMobileOpen(false)}
-          />
-          <aside className="relative z-10 flex w-76 max-w-[85vw] flex-col bg-gradient-to-b from-forest to-forest-deep text-white shadow-2xl">
-            <div className="flex h-14 items-center justify-between border-b border-white/12 px-5">
-              <NuviaLogo inverted />
-              <button
-                type="button"
-                aria-label="Cerrar menú"
-                onClick={() => setMobileOpen(false)}
-                className="flex size-11 items-center justify-center rounded-lg text-white/75 hover:bg-white/10 hover:text-white"
-              >
-                <X className="size-4.5" aria-hidden="true" />
-              </button>
-            </div>
-            {renderNavLinks()}
-            {renderProfileFooter()}
-          </aside>
-        </div>
-      ) : null}
+            className="fixed inset-0 z-50 flex lg:hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menú completo de Nuvia"
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.22 }}
+              className="fixed inset-0 bg-forest-deep/50 backdrop-blur-[2px]"
+              onClick={() => setMobileOpen(false)}
+            />
+            <motion.aside
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{
+                type: "spring",
+                stiffness: 360,
+                damping: 36,
+                mass: 0.85,
+              }}
+              className="relative z-10 flex w-76 max-w-[85vw] flex-col bg-gradient-to-b from-forest to-forest-deep text-white shadow-2xl"
+            >
+              <div className="flex h-14 items-center justify-between border-b border-white/12 px-5">
+                <NuviaLogo inverted />
+                <button
+                  type="button"
+                  aria-label="Cerrar menú"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex size-11 items-center justify-center rounded-lg text-white/75 hover:bg-white/10 hover:text-white"
+                >
+                  <X className="size-4.5" aria-hidden="true" />
+                </button>
+              </div>
+              {renderNavLinks()}
+              {renderProfileFooter()}
+            </motion.aside>
+          </div>
+        ) : null}
+      </AnimatePresence>
 
       {/* Barra lateral fija escritorio (>= lg) */}
       <aside className="fixed inset-y-0 start-0 z-30 hidden w-64 flex-col bg-gradient-to-b from-forest to-forest-deep text-white lg:flex">

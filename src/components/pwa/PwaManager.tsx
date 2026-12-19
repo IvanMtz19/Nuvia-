@@ -22,19 +22,38 @@ export function PwaRegister() {
 export function PwaInstallButton() {
   const [deferredPrompt, setDeferredPrompt] =
     useState<BeforeInstallPromptEvent | null>(null);
+  const [isStandalone, setIsStandalone] = useState(false);
 
   useEffect(() => {
+    const standalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      ("standalone" in window.navigator &&
+        Boolean((window.navigator as { standalone?: boolean }).standalone));
+
+    if (standalone) {
+      queueMicrotask(() => setIsStandalone(true));
+      return;
+    }
+
     function handleBeforeInstall(e: Event) {
       e.preventDefault();
       setDeferredPrompt(e as BeforeInstallPromptEvent);
     }
 
+    function handleAppInstalled() {
+      setDeferredPrompt(null);
+      setIsStandalone(true);
+    }
+
     window.addEventListener("beforeinstallprompt", handleBeforeInstall);
-    return () =>
+    window.addEventListener("appinstalled", handleAppInstalled);
+    return () => {
       window.removeEventListener("beforeinstallprompt", handleBeforeInstall);
+      window.removeEventListener("appinstalled", handleAppInstalled);
+    };
   }, []);
 
-  if (!deferredPrompt) return null;
+  if (isStandalone || !deferredPrompt) return null;
 
   async function handleInstall() {
     if (!deferredPrompt) return;

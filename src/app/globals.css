@@ -168,3 +168,13 @@ dialog::backdrop {
   background-color: rgba(9, 36, 29, 0.45);
   backdrop-filter: blur(4px);
 }
+
+/* Oculta la barra de scroll nativa manteniendo el desplazamiento */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
