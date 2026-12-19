@@ -15,39 +15,43 @@ export function NuviaLogo({
     <div className={cn("inline-flex items-center gap-2.5", className)}>
       <span
         className={cn(
-          "flex size-9 items-center justify-center rounded-xl shadow-xs",
+          "relative flex size-9 items-center justify-center overflow-hidden rounded-xl shadow-[0_6px_16px_-6px_rgba(9,36,29,0.5)]",
           inverted
-            ? "bg-white/12 ring-1 ring-white/15"
-            : "bg-gradient-to-br from-primary to-forest-deep"
+            ? "bg-gradient-to-br from-[#217A5F] via-[#0F352B] to-[#081E18] ring-1 ring-mint/25"
+            : "bg-gradient-to-br from-[#217A5F] via-[#0F352B] to-[#081E18]"
         )}
       >
         <svg
           aria-hidden="true"
-          viewBox="0 0 36 36"
-          className="size-6"
+          viewBox="0 0 512 512"
+          className="size-8"
           fill="none"
         >
           <path
-            d="M9 26V12c0-.9 1-1.3 1.6-.6l9.4 11V10.5"
+            d="M138 358V176c0-18 22-26 34-12l114 136c10 12 28 5 28-11v-76"
             stroke="#FFFFFF"
-            strokeWidth="2.8"
+            strokeWidth="48"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
           <path
-            d="M20 10.5c0-2.8 2.4-4.8 5.8-4.8 0 3.4-2.1 5.8-5.8 5.8"
-            stroke="#8BE0BA"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            d="M290 222c0-70 46-114 118-112-2 68-48 112-118 112Z"
+            fill="#8BE0BA"
           />
-          <circle cx="26.5" cy="25.5" r="2" fill="#D89A4B" />
+          <path
+            d="M312 202c22-22 46-44 74-70"
+            stroke="#0F352B"
+            strokeOpacity="0.34"
+            strokeWidth="12"
+            strokeLinecap="round"
+          />
+          <circle cx="358" cy="342" r="24" fill="#E2A452" />
         </svg>
       </span>
       {showWordmark ? (
         <span
           className={cn(
-            "font-display text-[19px] font-semibold tracking-tight",
+            "font-display text-[19px] font-bold tracking-normal",
             inverted ? "text-white" : "text-ink"
           )}
         >

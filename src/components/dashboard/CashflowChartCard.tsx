@@ -64,8 +64,8 @@ export function CashflowChartCard({
           className="flex-1"
         />
       ) : (
-        <div className="flex flex-1 flex-col gap-4">
-          <div className="h-64 min-h-[256px] w-full">
+        <div className="flex flex-1 flex-col gap-3">
+          <div className="h-52 min-h-[208px] w-full sm:h-60">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={data}

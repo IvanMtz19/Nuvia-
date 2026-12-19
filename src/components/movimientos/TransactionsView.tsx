@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowDownLeft,
   ArrowLeftRight,
@@ -64,13 +64,17 @@ function getTodayIso(): string {
 
 export function TransactionsView() {
   const { data, loading, error, reload } = useFinanceWorkspace();
+  const router = useRouter();
   const searchParams = useSearchParams();
   const initialTab =
     searchParams.get("tab") === "programados" ? "scheduled" : "history";
+  const nuevoParam = searchParams.get("nuevo");
 
   const [tabOverride, setTabOverride] = useState<"history" | "scheduled" | null>(
     null
   );
+  const [autoOpenRuleSignal, setAutoOpenRuleSignal] = useState(0);
+  const handledNuevoRef = useRef<string | null>(null);
   const activeTab = tabOverride ?? initialTab;
 
   // Filters
@@ -130,6 +134,79 @@ export function TransactionsView() {
     if (!allowAutomation) return [];
     return buildPendingRecurringSuggestions(transactions, categories);
   }, [allowAutomation, transactions, categories]);
+
+  useEffect(() => {
+    if (loading || !data) return;
+
+    const triggerAction = (action: "movimiento" | "periodico") => {
+      if (activeAccounts.length === 0) return;
+      if (action === "movimiento") {
+        setTabOverride("history");
+        setEditingTx(null);
+        setTxType("expense");
+        setTxDescription("");
+        setTxAmount("");
+        setTxAccountId(activeAccounts[0]?.id ?? "");
+        const firstCat = categories.find((c) => c.type === "expense");
+        setTxCategoryId(firstCat?.id ?? "");
+        setTxDate(getTodayIso());
+        setTxNotes("");
+        setFormError(null);
+        setTxModalOpen(true);
+      } else {
+        setTabOverride("scheduled");
+        setAutoOpenRuleSignal((prev) => prev + 1);
+      }
+    };
+
+    const onQuickAction = (event: Event) => {
+      const detail = (event as CustomEvent<string>).detail;
+      if (detail === "movimiento" || detail === "periodico") {
+        triggerAction(detail);
+      }
+    };
+
+    window.addEventListener("nuvia:quick-action", onQuickAction);
+    return () => {
+      window.removeEventListener("nuvia:quick-action", onQuickAction);
+    };
+  }, [loading, data, activeAccounts, categories]);
+
+  useEffect(() => {
+    if (loading || !data || !nuevoParam) return;
+    if (handledNuevoRef.current === nuevoParam) return;
+    if (nuevoParam !== "movimiento" && nuevoParam !== "periodico") return;
+
+    handledNuevoRef.current = nuevoParam;
+    const frame = requestAnimationFrame(() => {
+      if (activeAccounts.length > 0) {
+        if (nuevoParam === "movimiento") {
+          setTabOverride("history");
+          setEditingTx(null);
+          setTxType("expense");
+          setTxDescription("");
+          setTxAmount("");
+          setTxAccountId(activeAccounts[0]?.id ?? "");
+          const firstCat = categories.find((c) => c.type === "expense");
+          setTxCategoryId(firstCat?.id ?? "");
+          setTxDate(getTodayIso());
+          setTxNotes("");
+          setFormError(null);
+          setTxModalOpen(true);
+        } else {
+          setTabOverride("scheduled");
+          setAutoOpenRuleSignal((prev) => prev + 1);
+        }
+      }
+      const nextUrl =
+        nuevoParam === "periodico"
+          ? "/movimientos?tab=programados"
+          : "/movimientos";
+      router.replace(nextUrl, { scroll: false });
+    });
+
+    return () => cancelAnimationFrame(frame);
+  }, [loading, data, nuevoParam, activeAccounts, categories, router]);
 
   const suggestedCategory = useMemo(() => {
     if (!allowAutomation || !txModalOpen || editingTx) return null;
@@ -433,7 +510,7 @@ export function TransactionsView() {
                 setCatName("");
                 setCatModalOpen(true);
               }}
-              className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-border bg-surface px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:bg-background"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border bg-surface px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:bg-background lg:min-h-10"
             >
               <Tag className="size-4" aria-hidden="true" />
               <span>Categorías</span>
@@ -442,7 +519,7 @@ export function TransactionsView() {
               type="button"
               disabled={activeAccounts.length === 0}
               onClick={() => openCreateModal("expense")}
-              className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+              className="hidden min-h-10 items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50 lg:inline-flex"
             >
               <Plus className="size-4" aria-hidden="true" />
               <span>Registrar movimiento</span>
@@ -517,6 +594,7 @@ export function TransactionsView() {
               currency={currency}
               locale={locale}
               pendingMigration0004={data.pendingMigration0004}
+              openCreateSignal={autoOpenRuleSignal}
               onChanged={reload}
               onStatus={(msg) => setStatusMessage(msg)}
             />

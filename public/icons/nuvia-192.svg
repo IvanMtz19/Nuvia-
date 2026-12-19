@@ -1,16 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="192" height="192">
   <defs>
-    <linearGradient id="nuvia192Bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#195E4A"/>
-      <stop offset="100%" stop-color="#09241D"/>
+    <linearGradient id="nuviaBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#217A5F"/>
+      <stop offset="52%" stop-color="#0F352B"/>
+      <stop offset="100%" stop-color="#081E18"/>
     </linearGradient>
-    <linearGradient id="nuvia192Leaf" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#6AA387"/>
-      <stop offset="100%" stop-color="#8BE0BA"/>
+    <radialGradient id="nuviaGlow" cx="22%" cy="18%" r="70%">
+      <stop offset="0%" stop-color="#8BE0BA" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#8BE0BA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nuviaLeaf" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#54B38A"/>
+      <stop offset="100%" stop-color="#A4F0CC"/>
+    </linearGradient>
+    <linearGradient id="nuviaSeed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0BE73"/>
+      <stop offset="100%" stop-color="#D89A4B"/>
     </linearGradient>
   </defs>
-  <rect width="192" height="192" rx="44" fill="url(#nuvia192Bg)"/>
-  <path d="M52 132V64c0-4 4-6 7-3l46 55V61" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M105 61c0-14 12-24 29-24 0 17-10 29-29 29" fill="none" stroke="url(#nuvia192Leaf)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="137" cy="128" r="8.5" fill="#D89A4B"/>
+  <rect width="512" height="512" rx="116" fill="url(#nuviaBg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#nuviaGlow)"/>
+  <rect x="6" y="6" width="500" height="500" rx="110" fill="none" stroke="#8BE0BA" stroke-opacity="0.2" stroke-width="4"/>
+  <path d="M138 358V176c0-18 22-26 34-12l114 136c10 12 28 5 28-11v-76" fill="none" stroke="#FFFFFF" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M290 222c0-70 46-114 118-112-2 68-48 112-118 112Z" fill="url(#nuviaLeaf)"/>
+  <path d="M312 202c22-22 46-44 74-70" fill="none" stroke="#0F352B" stroke-opacity="0.34" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="358" cy="342" r="24" fill="url(#nuviaSeed)"/>
 </svg>

@@ -38,7 +38,7 @@ function DeltaPill({
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold tabular-nums",
+        "inline-flex items-center rounded-full px-2 py-0.5 text-[10.5px] font-semibold tabular-nums sm:px-2.5 sm:text-[11px]",
         isGood ? "bg-soft text-primary" : "bg-expense-soft text-expense"
       )}
     >
@@ -75,10 +75,10 @@ export function SummaryMetricsGrid({
 
   return (
     <section aria-label="Resumen financiero">
-      <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-12">
         {/* Hero Card: Patrimonio Total */}
         <FadeIn className="lg:col-span-5">
-          <div className="nuvia-hero-surface relative flex h-full flex-col justify-between overflow-hidden p-6 text-white sm:p-7">
+          <div className="nuvia-hero-surface relative flex h-full flex-col justify-between overflow-hidden p-4.5 text-white sm:p-6">
             {/* Textura botánica generada con Nano Banana */}
             <img
               src="/images/dashboard/hero-botanical-texture.jpg"
@@ -98,20 +98,20 @@ export function SummaryMetricsGrid({
 
             <div className="relative">
               <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 text-xs font-medium tracking-[0.06em] text-white/85 uppercase">
-                  <Landmark className="size-4 text-mint" aria-hidden="true" />
+                <span className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.06em] text-white/85 uppercase sm:text-xs">
+                  <Landmark className="size-3.5 text-mint sm:size-4" aria-hidden="true" />
                   Patrimonio total
                 </span>
                 <Link
                   href="/cuentas"
-                  className="inline-flex min-h-8 items-center gap-1 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white backdrop-blur-xs transition-colors hover:bg-white/20"
+                  className="inline-flex min-h-8 items-center gap-1 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11.5px] font-medium text-white backdrop-blur-xs transition-colors hover:bg-white/20 sm:px-3 sm:text-xs"
                 >
                   <span>Cuentas</span>
                   <ArrowUpRight className="size-3.5" aria-hidden="true" />
                 </Link>
               </div>
 
-              <p className="font-display mt-5 text-3xl leading-none font-bold tracking-normal tabular-nums sm:text-[42px]">
+              <p className="font-display mt-3 text-[30px] leading-none font-bold tracking-normal tabular-nums sm:mt-4 sm:text-[40px]">
                 <AnimatedAmount
                   value={summary.totalNetWorth}
                   format={(n) => formatCurrency(n, currency, locale)}
@@ -119,14 +119,14 @@ export function SummaryMetricsGrid({
               </p>
 
               {/* Barra de proporción Disponible vs Ahorro */}
-              <div className="mt-6 space-y-2">
-                <div className="flex items-center justify-between gap-2 text-xs font-medium text-white/80">
+              <div className="mt-4 space-y-1.5 sm:mt-5 sm:space-y-2">
+                <div className="flex items-center justify-between gap-2 text-[11px] font-medium text-white/80 sm:text-xs">
                   <span>Distribución de liquidez</span>
                   <span className="tabular-nums">
                     {availablePct}% disp. · {savedPct}% ahorro
                   </span>
                 </div>
-                <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-white/15 p-[2px]">
+                <div className="flex h-2 w-full overflow-hidden rounded-full bg-white/15 p-[2px] sm:h-2.5">
                   <div
                     className="h-full rounded-full bg-mint transition-[width] duration-500"
                     style={{ width: `${availablePct}%` }}
@@ -141,22 +141,22 @@ export function SummaryMetricsGrid({
               </div>
             </div>
 
-            <div className="relative mt-7 grid grid-cols-2 gap-4 border-t border-white/15 pt-4">
-              <div>
-                <p className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.04em] text-white/75 uppercase">
-                  <span className="size-2 rounded-full bg-mint" />
-                  Disponible
+            <div className="relative mt-4.5 grid grid-cols-2 gap-3 border-t border-white/15 pt-3.5 sm:mt-6 sm:gap-4 sm:pt-4">
+              <div className="min-w-0">
+                <p className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-white/75 uppercase sm:text-[11px]">
+                  <span className="size-2 shrink-0 rounded-full bg-mint" />
+                  <span className="truncate">Disponible</span>
                 </p>
-                <p className="font-display mt-1 text-base font-semibold tracking-normal tabular-nums text-white sm:text-lg">
+                <p className="font-display mt-0.5 truncate text-[15px] font-semibold tracking-normal tabular-nums text-white sm:mt-1 sm:text-lg">
                   {formatCurrency(summary.availableBalance, currency, locale)}
                 </p>
               </div>
-              <div>
-                <p className="flex items-center gap-1.5 text-[11px] font-medium tracking-[0.04em] text-white/75 uppercase">
-                  <span className="size-2 rounded-full bg-warm" />
-                  {savingsSlotLabel}
+              <div className="min-w-0">
+                <p className="flex items-center gap-1.5 text-[10.5px] font-medium tracking-[0.04em] text-white/75 uppercase sm:text-[11px]">
+                  <span className="size-2 shrink-0 rounded-full bg-warm" />
+                  <span className="truncate">{savingsSlotLabel}</span>
                 </p>
-                <p className="font-display mt-1 text-base font-semibold tracking-normal tabular-nums text-mint sm:text-lg">
+                <p className="font-display mt-0.5 truncate text-[15px] font-semibold tracking-normal tabular-nums text-mint sm:mt-1 sm:text-lg">
                   {formatCurrency(summary.savedBalance, currency, locale)}
                 </p>
               </div>
@@ -164,14 +164,14 @@ export function SummaryMetricsGrid({
           </div>
         </FadeIn>
 
-        {/* Bento asimétrico derecho (2 niveles) */}
-        <div className="flex flex-col gap-4 lg:col-span-7">
-          {/* Nivel superior: Balance del mes protagonista (7) + Ahorro cálido (5) */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
-            <FadeIn delay={0.05} className="sm:col-span-7">
+        {/* Bento asimétrico derecho (compacto en móvil) */}
+        <div className="flex flex-col gap-3 sm:gap-4 lg:col-span-7">
+          {/* Nivel superior: Balance del mes (7) + Ahorro cálido (5) */}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-12 sm:gap-4">
+            <FadeIn delay={0.05} className="col-span-2 sm:col-span-7">
               <div
                 className={cn(
-                  "nuvia-card-hover relative flex h-full flex-col justify-between overflow-hidden rounded-[var(--radius-card)] border p-5 sm:p-6",
+                  "nuvia-card-hover relative flex h-full flex-col justify-between overflow-hidden rounded-[var(--radius-card)] border p-4 sm:p-5",
                   isBalanceNegative
                     ? "border-expense/25 shadow-[var(--shadow-card-elevated)] [background:var(--gradient-surface-rose)]"
                     : "border-secondary/30 shadow-[var(--shadow-card-elevated)] [background:var(--gradient-surface-mint)]"
@@ -182,11 +182,11 @@ export function SummaryMetricsGrid({
                   className={isBalanceNegative ? "opacity-[0.12]" : "opacity-[0.18]"}
                 />
 
-                <div className="relative flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
+                <div className="relative flex items-center justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-2">
                     <span
                       className={cn(
-                        "flex size-9 items-center justify-center rounded-xl shadow-[var(--shadow-card-flat)]",
+                        "flex size-8 shrink-0 items-center justify-center rounded-xl shadow-[var(--shadow-card-flat)] sm:size-9",
                         isBalanceNegative
                           ? "bg-expense-soft text-expense"
                           : "bg-surface text-primary"
@@ -194,13 +194,13 @@ export function SummaryMetricsGrid({
                     >
                       <Scale className="size-4" aria-hidden="true" />
                     </span>
-                    <span className="font-display text-sm font-semibold tracking-normal text-ink">
+                    <span className="font-display truncate text-sm font-semibold tracking-normal text-ink">
                       Balance del mes
                     </span>
                   </div>
                   <span
                     className={cn(
-                      "inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold",
+                      "inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold",
                       isBalanceNegative
                         ? "bg-expense-soft text-expense"
                         : isBalancePositive
@@ -216,10 +216,10 @@ export function SummaryMetricsGrid({
                   </span>
                 </div>
 
-                <div className="relative mt-5">
+                <div className="relative mt-3 sm:mt-4">
                   <p
                     className={cn(
-                      "font-display text-[28px] leading-tight font-bold tracking-normal tabular-nums sm:text-[32px]",
+                      "font-display text-2xl leading-tight font-bold tracking-normal tabular-nums sm:text-[30px]",
                       isBalanceNegative
                         ? "text-expense"
                         : isBalancePositive
@@ -233,7 +233,7 @@ export function SummaryMetricsGrid({
                       format={(n) => formatCurrency(n, currency, locale)}
                     />
                   </p>
-                  <p className="mt-1 text-xs text-muted">
+                  <p className="mt-0.5 text-xs text-muted">
                     {isBalanceNegative
                       ? "Tus gastos superan tus ingresos este mes"
                       : isBalancePositive
@@ -244,27 +244,36 @@ export function SummaryMetricsGrid({
               </div>
             </FadeIn>
 
-            <FadeIn delay={0.1} className="sm:col-span-5">
+            <FadeIn delay={0.1} className="col-span-2 sm:col-span-5">
               <Card
                 elevation="warm"
                 interactive
-                className="relative flex h-full flex-col justify-between overflow-hidden p-5 sm:p-6"
+                className="relative flex h-full flex-row items-center justify-between gap-3 overflow-hidden p-4 sm:flex-col sm:items-stretch sm:justify-between sm:p-5"
               >
                 <SubtleGridPattern dotColor="#B87A2B" className="opacity-[0.14]" />
 
-                <div className="relative flex items-center justify-between gap-2">
-                  <span className="font-display text-sm font-semibold tracking-normal text-ink">
-                    {hasAssignedGoals
-                      ? "Asignado a metas"
-                      : "Ahorro sin asignar"}
-                  </span>
-                  <span className="flex size-9 items-center justify-center rounded-xl bg-warm-soft text-warm-ink">
+                <div className="relative flex min-w-0 items-center gap-2.5 sm:justify-between sm:gap-2">
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-warm-soft text-warm-ink sm:order-2 sm:size-9">
                     <PiggyBank className="size-4" aria-hidden="true" />
                   </span>
+                  <div className="min-w-0 sm:order-1">
+                    <span className="font-display block truncate text-sm font-semibold tracking-normal text-ink">
+                      {hasAssignedGoals
+                        ? "Asignado a metas"
+                        : "Ahorro sin asignar"}
+                    </span>
+                    <span className="block truncate text-[11.5px] text-warm-ink sm:hidden">
+                      {hasAssignedGoals
+                        ? unassignedSavings > 0
+                          ? `Sin asignar: ${formatCurrency(unassignedSavings, currency, locale)}`
+                          : "En objetivos activos"
+                        : "Sin meta vinculada"}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="relative mt-5">
-                  <p className="font-display text-2xl leading-tight font-bold tracking-normal tabular-nums text-ink">
+                <div className="relative shrink-0 text-right sm:mt-4 sm:text-left">
+                  <p className="font-display text-xl leading-tight font-bold tracking-normal tabular-nums text-ink sm:text-2xl">
                     <AnimatedAmount
                       value={
                         hasAssignedGoals
@@ -274,7 +283,7 @@ export function SummaryMetricsGrid({
                       format={(n) => formatCurrency(n, currency, locale)}
                     />
                   </p>
-                  <p className="mt-1 text-xs text-warm-ink">
+                  <p className="mt-0.5 hidden text-xs text-warm-ink sm:block">
                     {hasAssignedGoals
                       ? unassignedSavings > 0
                         ? `Sin asignar: ${formatCurrency(unassignedSavings, currency, locale)}`
@@ -286,28 +295,28 @@ export function SummaryMetricsGrid({
             </FadeIn>
           </div>
 
-          {/* Nivel inferior: Ingresos y Gastos (sobrias con acento lateral superior) */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {/* Nivel inferior: Ingresos y Gastos lado a lado también en móvil */}
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
             <FadeIn delay={0.14}>
               <Card
                 elevation="raised"
                 interactive
-                className="relative flex h-full flex-col justify-between overflow-hidden p-5"
+                className="relative flex h-full flex-col justify-between overflow-hidden p-3.5 sm:p-4.5"
               >
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-primary via-secondary to-mint"
                 />
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-medium text-muted">
+                <div className="flex items-center justify-between gap-1.5">
+                  <span className="truncate text-[11.5px] font-medium text-muted sm:text-xs">
                     Ingresos del mes
                   </span>
-                  <span className="flex size-8 items-center justify-center rounded-xl bg-soft text-primary">
-                    <TrendingUp className="size-4" aria-hidden="true" />
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-soft text-primary sm:size-8 sm:rounded-xl">
+                    <TrendingUp className="size-3.5 sm:size-4" aria-hidden="true" />
                   </span>
                 </div>
-                <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="font-display text-2xl font-bold tracking-normal tabular-nums text-ink">
+                <div className="mt-2 flex flex-wrap items-baseline justify-between gap-1.5 sm:mt-2.5">
+                  <p className="font-display text-[17px] leading-tight font-bold tracking-normal tabular-nums text-ink min-[400px]:text-xl sm:text-2xl">
                     <AnimatedAmount
                       value={summary.monthlyIncome}
                       format={(n) => formatCurrency(n, currency, locale)}
@@ -316,8 +325,8 @@ export function SummaryMetricsGrid({
                   <DeltaPill changePct={summary.incomeChangePct} />
                 </div>
                 {summary.previousMonthIncome !== null ? (
-                  <p className="mt-1.5 text-xs tabular-nums text-muted">
-                    Mes anterior:{" "}
+                  <p className="mt-1 truncate text-[11px] tabular-nums text-muted sm:text-xs">
+                    Ant.:{" "}
                     {formatCurrency(
                       summary.previousMonthIncome,
                       currency,
@@ -325,8 +334,8 @@ export function SummaryMetricsGrid({
                     )}
                   </p>
                 ) : (
-                  <p className="mt-1.5 text-xs text-muted">
-                    Entradas registradas del periodo
+                  <p className="mt-1 truncate text-[11px] text-muted sm:text-xs">
+                    Entradas del periodo
                   </p>
                 )}
               </Card>
@@ -336,24 +345,24 @@ export function SummaryMetricsGrid({
               <Card
                 elevation="raised"
                 interactive
-                className="relative flex h-full flex-col justify-between overflow-hidden p-5"
+                className="relative flex h-full flex-col justify-between overflow-hidden p-3.5 sm:p-4.5"
               >
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-expense via-[#d97878] to-[#f1b8b8]"
                 />
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-medium text-muted">
+                <div className="flex items-center justify-between gap-1.5">
+                  <span className="truncate text-[11.5px] font-medium text-muted sm:text-xs">
                     Gastos del mes
                   </span>
-                  <span className="flex size-8 items-center justify-center rounded-xl bg-expense-soft text-expense">
-                    <TrendingDown className="size-4" aria-hidden="true" />
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-expense-soft text-expense sm:size-8 sm:rounded-xl">
+                    <TrendingDown className="size-3.5 sm:size-4" aria-hidden="true" />
                   </span>
                 </div>
-                <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
+                <div className="mt-2 flex flex-wrap items-baseline justify-between gap-1.5 sm:mt-2.5">
                   <p
                     className={cn(
-                      "font-display text-2xl font-bold tracking-normal tabular-nums",
+                      "font-display text-[17px] leading-tight font-bold tracking-normal tabular-nums min-[400px]:text-xl sm:text-2xl",
                       summary.monthlyExpenses > 0 ? "text-expense" : "text-ink"
                     )}
                   >
@@ -365,8 +374,8 @@ export function SummaryMetricsGrid({
                   <DeltaPill changePct={summary.expenseChangePct} inverse />
                 </div>
                 {summary.previousMonthExpenses !== null ? (
-                  <p className="mt-1.5 text-xs tabular-nums text-muted">
-                    Mes anterior:{" "}
+                  <p className="mt-1 truncate text-[11px] tabular-nums text-muted sm:text-xs">
+                    Ant.:{" "}
                     {formatCurrency(
                       summary.previousMonthExpenses,
                       currency,
@@ -374,8 +383,8 @@ export function SummaryMetricsGrid({
                     )}
                   </p>
                 ) : (
-                  <p className="mt-1.5 text-xs text-muted">
-                    Salidas registradas del periodo
+                  <p className="mt-1 truncate text-[11px] text-muted sm:text-xs">
+                    Salidas del periodo
                   </p>
                 )}
               </Card>

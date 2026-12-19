@@ -47,8 +47,8 @@ export function ExpenseBreakdownCard({
           className="flex-1"
         />
       ) : (
-        <div className="flex flex-1 flex-col justify-between gap-4">
-          <div className="relative h-56 min-h-[224px] w-full">
+        <div className="flex flex-1 flex-col justify-between gap-3">
+          <div className="relative h-48 min-h-[192px] w-full sm:h-52">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart margin={{ top: 8, right: 8, bottom: 8, left: 8 }}>
                 <Pie

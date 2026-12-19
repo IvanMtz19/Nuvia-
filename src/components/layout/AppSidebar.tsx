@@ -7,6 +7,7 @@ import {
   ArrowLeftRight,
   BarChart3,
   Bell,
+  CalendarClock,
   LayoutDashboard,
   LogOut,
   MoreHorizontal,
@@ -56,6 +57,7 @@ export function AppSidebar() {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [quickActionsOpen, setQuickActionsOpen] = useState(false);
   const [userInfo, setUserInfo] = useState<{
     name: string | null;
     email: string | null;
@@ -83,6 +85,18 @@ export function AppSidebar() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!quickActionsOpen && !mobileOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setQuickActionsOpen(false);
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [quickActionsOpen, mobileOpen]);
+
   async function handleSignOut() {
     const supabase = createSupabaseBrowserClient();
     if (supabase) {
@@ -90,6 +104,24 @@ export function AppSidebar() {
     }
     router.push("/login");
     router.refresh();
+  }
+
+  function handleQuickAction(action: "movimiento" | "periodico") {
+    setQuickActionsOpen(false);
+    setMobileOpen(false);
+
+    if (pathname.startsWith("/movimientos")) {
+      window.dispatchEvent(
+        new CustomEvent("nuvia:quick-action", { detail: action })
+      );
+      return;
+    }
+
+    if (action === "movimiento") {
+      router.push("/movimientos?nuevo=movimiento");
+    } else {
+      router.push("/movimientos?tab=programados&nuevo=periodico");
+    }
   }
 
   const initials = (userInfo.name || "U")
@@ -187,107 +219,205 @@ export function AppSidebar() {
   return (
     <>
       {/* Barra superior móvil (< lg) */}
-      <header className="fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between border-b border-border/80 bg-surface/95 px-4 backdrop-blur-md lg:hidden">
-        <Link href="/" className="rounded-lg">
+      <header className="fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between border-b border-border-subtle bg-surface/92 px-4 shadow-[var(--shadow-card-flat)] backdrop-blur-md lg:hidden">
+        <Link
+          href="/"
+          className="inline-flex min-h-11 items-center rounded-lg"
+        >
           <NuviaLogo />
         </Link>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5">
           <Link
             href="/notificaciones"
             aria-label="Notificaciones"
-            className="flex size-11 items-center justify-center rounded-xl text-muted hover:bg-background hover:text-ink"
+            className={cn(
+              "flex size-11 items-center justify-center rounded-xl transition-colors",
+              pathname.startsWith("/notificaciones")
+                ? "bg-soft text-primary"
+                : "text-muted hover:bg-background hover:text-ink"
+            )}
           >
             <Bell className="size-5" aria-hidden="true" />
           </Link>
           <Link
             href="/configuracion"
             aria-label="Configuración"
-            className="flex size-11 items-center justify-center rounded-xl text-muted hover:bg-background hover:text-ink"
+            className={cn(
+              "flex size-11 items-center justify-center rounded-xl transition-colors",
+              pathname.startsWith("/configuracion")
+                ? "bg-soft text-primary"
+                : "text-muted hover:bg-background hover:text-ink"
+            )}
           >
             <Settings className="size-5" aria-hidden="true" />
           </Link>
         </div>
       </header>
 
+      {/* Backdrop y menú flotante de acciones rápidas del botón central + */}
+      {quickActionsOpen ? (
+        <div className="fixed inset-0 z-40 lg:hidden">
+          <button
+            type="button"
+            aria-label="Cerrar menú rápido"
+            onClick={() => setQuickActionsOpen(false)}
+            className="fixed inset-0 bg-forest-deep/45 backdrop-blur-[2px]"
+          />
+          <div
+            role="menu"
+            aria-label="Acciones rápidas"
+            className="fixed inset-x-4 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-10 mx-auto max-w-sm rounded-[var(--radius-card)] border border-border-subtle bg-surface p-2 shadow-[var(--shadow-card-elevated)]"
+          >
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => handleQuickAction("movimiento")}
+              className="flex min-h-14 w-full items-center gap-3.5 rounded-[var(--radius-card-sm)] px-3.5 py-2.5 text-left transition-colors hover:bg-soft/70 active:bg-soft"
+            >
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-white shadow-[var(--shadow-card-flat)]">
+                <ArrowLeftRight className="size-4.5" aria-hidden="true" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="font-display block text-sm font-semibold text-ink">
+                  Registrar movimiento
+                </span>
+                <span className="block text-xs text-muted">
+                  Ingreso o gasto manual
+                </span>
+              </span>
+            </button>
+
+            <div className="mx-3 my-1 h-px bg-border-subtle" />
+
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => handleQuickAction("periodico")}
+              className="flex min-h-14 w-full items-center gap-3.5 rounded-[var(--radius-card-sm)] px-3.5 py-2.5 text-left transition-colors hover:bg-warm-soft/80 active:bg-warm-soft"
+            >
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-warm-soft text-warm-ink">
+                <CalendarClock className="size-4.5" aria-hidden="true" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="font-display block text-sm font-semibold text-ink">
+                  Programar periódico
+                </span>
+                <span className="block text-xs text-muted">
+                  Sueldo, renta o pago fijo
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
+      ) : null}
+
       {/* Barra inferior tipo App Móvil (< lg) con botón central flotante */}
       <nav
         aria-label="Navegación móvil"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-border/90 bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-border-subtle bg-surface/95 px-1 pt-1 pb-[max(0.45rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-16px_rgba(15,53,43,0.18)] backdrop-blur-md lg:hidden"
       >
-        <ul className="grid grid-cols-5 items-end">
+        <ul className="mx-auto grid max-w-md grid-cols-5 items-end">
           <li>
             <Link
               href="/"
+              onClick={() => setQuickActionsOpen(false)}
               aria-current={pathname === "/" ? "page" : undefined}
               className={cn(
-                "flex min-h-13 flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium",
-                pathname === "/" ? "text-primary" : "text-muted"
+                "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-medium transition-colors",
+                pathname === "/"
+                  ? "bg-soft/75 text-primary"
+                  : "text-muted hover:text-ink"
               )}
             >
               <LayoutDashboard className="size-5" aria-hidden="true" />
-              <span>Inicio</span>
+              <span className="truncate">Inicio</span>
             </Link>
           </li>
 
           <li>
             <Link
               href="/movimientos"
+              onClick={() => setQuickActionsOpen(false)}
               aria-current={
                 pathname.startsWith("/movimientos") ? "page" : undefined
               }
               className={cn(
-                "flex min-h-13 flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium",
+                "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-medium transition-colors",
                 pathname.startsWith("/movimientos")
-                  ? "text-primary"
-                  : "text-muted"
+                  ? "bg-soft/75 text-primary"
+                  : "text-muted hover:text-ink"
               )}
             >
               <ArrowLeftRight className="size-5" aria-hidden="true" />
-              <span>Movim.</span>
+              <span className="truncate">Movim.</span>
             </Link>
           </li>
 
-          {/* Botón central flotante para Registrar movimiento */}
+          {/* Botón central flotante que abre el menú rápido (+ / ×) */}
           <li className="flex justify-center">
-            <Link
-              href="/movimientos"
-              aria-label="Registrar movimiento"
-              className="-mt-4 mb-1.5 flex size-13 items-center justify-center rounded-full bg-gradient-to-br from-primary to-forest-deep text-white shadow-[0_8px_20px_-4px_rgba(15,53,43,0.5)] ring-4 ring-background transition-transform active:scale-95"
+            <button
+              type="button"
+              onClick={() => setQuickActionsOpen((prev) => !prev)}
+              aria-label={
+                quickActionsOpen
+                  ? "Cerrar acciones rápidas"
+                  : "Abrir acciones rápidas"
+              }
+              aria-expanded={quickActionsOpen}
+              aria-haspopup="menu"
+              className={cn(
+                "-mt-5 mb-0.5 flex size-14 items-center justify-center rounded-full text-white shadow-[0_10px_24px_-6px_rgba(15,53,43,0.55)] ring-4 ring-background transition-colors active:scale-95 motion-safe:transition-transform",
+                quickActionsOpen
+                  ? "bg-forest-deep"
+                  : "bg-gradient-to-br from-primary via-forest to-forest-deep"
+              )}
             >
-              <Plus className="size-6" aria-hidden="true" />
-            </Link>
+              <Plus
+                className={cn(
+                  "size-6 motion-safe:transition-transform motion-safe:duration-200",
+                  quickActionsOpen && "rotate-45"
+                )}
+                aria-hidden="true"
+              />
+            </button>
           </li>
 
           <li>
             <Link
               href="/asistente"
+              onClick={() => setQuickActionsOpen(false)}
               aria-current={
                 pathname.startsWith("/asistente") ? "page" : undefined
               }
               className={cn(
-                "flex min-h-13 flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium",
+                "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-medium transition-colors",
                 pathname.startsWith("/asistente")
-                  ? "text-primary"
-                  : "text-muted"
+                  ? "bg-soft/75 text-primary"
+                  : "text-muted hover:text-ink"
               )}
             >
               <Sparkles className="size-5" aria-hidden="true" />
-              <span>Nuvia AI</span>
+              <span className="truncate">Nuvia AI</span>
             </Link>
           </li>
 
           <li>
             <button
               type="button"
-              onClick={() => setMobileOpen(true)}
+              onClick={() => {
+                setQuickActionsOpen(false);
+                setMobileOpen(true);
+              }}
               aria-expanded={mobileOpen}
               className={cn(
-                "flex min-h-13 w-full flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium",
-                mobileOpen ? "text-primary" : "text-muted"
+                "flex min-h-11 w-full flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1 text-[11px] font-medium transition-colors",
+                mobileOpen
+                  ? "bg-soft/75 text-primary"
+                  : "text-muted hover:text-ink"
               )}
             >
               <MoreHorizontal className="size-5" aria-hidden="true" />
-              <span>Más</span>
+              <span className="truncate">Más</span>
             </button>
           </li>
         </ul>
@@ -296,8 +426,9 @@ export function AppSidebar() {
       {/* Drawer móvil "Más" */}
       {mobileOpen ? (
         <div
-          className="fixed inset-0 z-40 flex lg:hidden"
+          className="fixed inset-0 z-50 flex lg:hidden"
           role="dialog"
+          aria-modal="true"
           aria-label="Menú completo de Nuvia"
         >
           <div
@@ -311,9 +442,9 @@ export function AppSidebar() {
                 type="button"
                 aria-label="Cerrar menú"
                 onClick={() => setMobileOpen(false)}
-                className="flex size-10 items-center justify-center rounded-lg text-white/75 hover:bg-white/10 hover:text-white"
+                className="flex size-11 items-center justify-center rounded-lg text-white/75 hover:bg-white/10 hover:text-white"
               >
-                <X className="size-4" aria-hidden="true" />
+                <X className="size-4.5" aria-hidden="true" />
               </button>
             </div>
             {renderNavLinks()}

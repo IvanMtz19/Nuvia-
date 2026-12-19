@@ -29,6 +29,13 @@ export const metadata: Metadata = {
   },
   description:
     "Administra, proyecta y mejora tus finanzas personales con claridad y control.",
+  icons: {
+    icon: [
+      { url: "/icons/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "32x32" },
+    ],
+    apple: [{ url: "/apple-icon", sizes: "180x180", type: "image/png" }],
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",

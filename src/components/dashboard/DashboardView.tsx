@@ -163,7 +163,7 @@ export function DashboardView() {
         title={greetingName ? `Hola, ${greetingName}` : "Inicio"}
         subtitle={headerSubtitle}
         action={
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="hidden items-center gap-2.5 lg:flex">
             <Link
               href="/movimientos?tab=programados"
               className="inline-flex min-h-10 items-center gap-2 rounded-[var(--radius-control)] border border-border-strong bg-surface px-3.5 py-2 text-sm font-medium text-ink shadow-[var(--shadow-card-flat)] transition-colors hover:bg-elevated"
@@ -212,7 +212,7 @@ export function DashboardView() {
           </div>
         </div>
       ) : (
-        <div className="space-y-6">
+        <div className="space-y-4 sm:space-y-5">
           <SummaryMetricsGrid
             summary={summary}
             hasGoals={hasGoals}
@@ -221,7 +221,7 @@ export function DashboardView() {
           />
 
           {transactions.length === 0 ? (
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
               <FadeIn delay={0.08} className="lg:col-span-5">
                 <Card elevation="tinted" className="flex h-full flex-col">
                   <CardHeader
@@ -286,7 +286,7 @@ export function DashboardView() {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+              <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
                 <FadeIn delay={0.08} className="lg:col-span-7">
                   <CashflowChartCard
                     data={cashflowSeries}
@@ -303,7 +303,7 @@ export function DashboardView() {
                 </FadeIn>
               </div>
 
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+              <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
                 <FadeIn delay={0.16} className="lg:col-span-7">
                   <RecentTransactionsCard
                     transactions={transactions}
@@ -323,7 +323,7 @@ export function DashboardView() {
                 </FadeIn>
               </div>
 
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+              <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
                 <FadeIn delay={0.24} className="lg:col-span-5">
                   <Card elevation="subtle" className="flex h-full flex-col">
                     <CardHeader
@@ -449,7 +449,7 @@ export function DashboardView() {
 
           {(prefs?.showProjectionsOnDashboard && projections.hasEnoughData) ||
           (prefs?.showSmartAlertsOnDashboard && smartAlerts.length > 0) ? (
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
               {prefs?.showProjectionsOnDashboard &&
               projections.hasEnoughData ? (
                 <FadeIn delay={0.32} className="lg:col-span-6">

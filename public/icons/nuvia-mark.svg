@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="nuviaBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#217A5F"/>
+      <stop offset="52%" stop-color="#0F352B"/>
+      <stop offset="100%" stop-color="#081E18"/>
+    </linearGradient>
+    <radialGradient id="nuviaGlow" cx="22%" cy="18%" r="70%">
+      <stop offset="0%" stop-color="#8BE0BA" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#8BE0BA" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nuviaLeaf" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#54B38A"/>
+      <stop offset="100%" stop-color="#A4F0CC"/>
+    </linearGradient>
+    <linearGradient id="nuviaSeed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0BE73"/>
+      <stop offset="100%" stop-color="#D89A4B"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#nuviaBg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#nuviaGlow)"/>
+  <rect x="6" y="6" width="500" height="500" rx="110" fill="none" stroke="#8BE0BA" stroke-opacity="0.2" stroke-width="4"/>
+  <!-- Architectural N integrated with growth stem -->
+  <path d="M138 358V176c0-18 22-26 34-12l114 136c10 12 28 5 28-11v-76" fill="none" stroke="#FFFFFF" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Rising botanical leaf symbolizing growth & savings -->
+  <path d="M290 222c0-70 46-114 118-112-2 68-48 112-118 112Z" fill="url(#nuviaLeaf)"/>
+  <path d="M312 202c22-22 46-44 74-70" fill="none" stroke="#0F352B" stroke-opacity="0.34" stroke-width="10" stroke-linecap="round"/>
+  <!-- Golden savings seed accent -->
+  <circle cx="358" cy="342" r="24" fill="url(#nuviaSeed)"/>
+</svg>

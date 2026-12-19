@@ -19,9 +19,9 @@ export default function AppShellLayout({
         <main
           id="main-content"
           tabIndex={-1}
-          className="pt-14 pb-20 lg:pt-0 lg:pb-0 lg:ps-64 min-h-dvh outline-none"
+          className="min-h-dvh pt-14 pb-24 outline-none lg:ps-64 lg:pt-0 lg:pb-0"
         >
-          <div className="mx-auto max-w-[1280px] px-4 py-5 sm:px-6 lg:px-8 lg:py-8">
+          <div className="mx-auto max-w-[1280px] px-4 py-4 sm:px-6 sm:py-5 lg:px-8 lg:py-6">
             {children}
           </div>
         </main>

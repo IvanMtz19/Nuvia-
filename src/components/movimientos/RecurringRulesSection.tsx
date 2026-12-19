@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   CalendarClock,
   Pause,
@@ -40,6 +40,7 @@ interface RecurringRulesSectionProps {
   currency: string;
   locale: string;
   pendingMigration0004: boolean;
+  openCreateSignal?: number;
   onChanged: () => Promise<void>;
   onStatus: (msg: string) => void;
 }
@@ -59,6 +60,7 @@ export function RecurringRulesSection({
   currency,
   locale,
   pendingMigration0004,
+  openCreateSignal = 0,
   onChanged,
   onStatus,
 }: RecurringRulesSectionProps) {
@@ -95,6 +97,33 @@ export function RecurringRulesSection({
     () => categories.filter((c) => c.type === type),
     [categories, type]
   );
+
+  const lastSignalRef = useRef(0);
+  useEffect(() => {
+    if (
+      openCreateSignal > 0 &&
+      openCreateSignal !== lastSignalRef.current &&
+      !pendingMigration0004 &&
+      activeAccounts.length > 0
+    ) {
+      lastSignalRef.current = openCreateSignal;
+      const frame = requestAnimationFrame(() => {
+        setEditingRule(null);
+        setType("expense");
+        setDescription("");
+        setAmount("");
+        setFrequency("biweekly");
+        setDayOfMonth("21");
+        setNextDueDate(getTodayIso());
+        setAccountId(activeAccounts[0]?.id ?? "");
+        const firstCat = categories.find((c) => c.type === "expense");
+        setCategoryId(firstCat?.id ?? "");
+        setFormError(null);
+        setModalOpen(true);
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+  }, [openCreateSignal, pendingMigration0004, activeAccounts, categories]);
 
   function openCreateModal() {
     setEditingRule(null);
@@ -276,7 +305,7 @@ export function RecurringRulesSection({
           type="button"
           disabled={pendingMigration0004 || activeAccounts.length === 0}
           onClick={openCreateModal}
-          className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-primary/90 disabled:opacity-50"
+          className="hidden min-h-10 items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-primary/90 disabled:opacity-50 lg:inline-flex"
         >
           <Plus className="size-4" aria-hidden="true" />
           <span>Programar periódico</span>

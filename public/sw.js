@@ -1,5 +1,10 @@
-const CACHE_NAME = "nuvia-shell-v2";
-const SHELL_ASSETS = ["/manifest.webmanifest", "/icons/nuvia-512.svg"];
+const CACHE_NAME = "nuvia-shell-v3";
+const SHELL_ASSETS = [
+  "/manifest.webmanifest",
+  "/icons/icon-192.png",
+  "/icons/icon-512.png",
+  "/icons/nuvia-512.svg",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
