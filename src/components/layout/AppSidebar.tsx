@@ -220,7 +220,7 @@ export function AppSidebar() {
   return (
     <>
       {/* Botones superiores móviles (< lg) sin barra blanca */}
-      <div className="fixed top-[calc(0.55rem+env(safe-area-inset-top))] right-3 z-30 flex items-center gap-1 lg:hidden">
+      <div className="fixed top-[calc(1.05rem+env(safe-area-inset-top))] right-3 z-30 flex items-center gap-1 lg:hidden">
         <Link
           href="/notificaciones"
           aria-label="Notificaciones"
