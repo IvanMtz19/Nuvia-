@@ -1,4 +1,4 @@
-const CACHE_NAME = "nuvia-shell-v3";
+const CACHE_NAME = "nuvia-shell-v4";
 const SHELL_ASSETS = [
   "/manifest.webmanifest",
   "/icons/icon-192.png",
@@ -50,5 +50,59 @@ self.addEventListener("fetch", (event) => {
         return response;
       })
       .catch(() => caches.match(request))
+  );
+});
+
+self.addEventListener("push", (event) => {
+  let payload = {
+    title: "Nuvia",
+    body: "Tienes una nueva alerta financiera.",
+    url: "/notificaciones",
+    tag: "nuvia-alert",
+  };
+
+  if (event.data) {
+    try {
+      const parsed = event.data.json();
+      payload = { ...payload, ...parsed };
+    } catch {
+      const text = event.data.text();
+      if (text) payload.body = text;
+    }
+  }
+
+  event.waitUntil(
+    self.registration.showNotification(payload.title, {
+      body: payload.body,
+      icon: "/icons/icon-192.png",
+      badge: "/icons/icon-192.png",
+      tag: payload.tag || "nuvia-alert",
+      data: { url: payload.url || "/notificaciones" },
+    })
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const targetPath = event.notification.data?.url || "/notificaciones";
+
+  event.waitUntil(
+    self.clients
+      .matchAll({ type: "window", includeUncontrolled: true })
+      .then((clients) => {
+        for (const client of clients) {
+          if ("focus" in client) {
+            client.focus();
+            if ("navigate" in client && typeof client.navigate === "function") {
+              return client.navigate(targetPath);
+            }
+            return client;
+          }
+        }
+        if (self.clients.openWindow) {
+          return self.clients.openWindow(targetPath);
+        }
+        return undefined;
+      })
   );
 });

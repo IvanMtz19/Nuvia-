@@ -20,6 +20,7 @@ import {
 } from "@/lib/data/finance-service";
 import { useFinanceWorkspace } from "@/lib/data/useFinanceWorkspace";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { PushNotificationControls } from "@/components/pwa/PushNotificationControls";
 import { Card, CardHeader } from "@/components/ui/Card";
 
 const CURRENCIES = [
@@ -321,12 +322,15 @@ export function ConfiguracionView({
         {/* Notificaciones inteligentes */}
         {prefs ? (
           <Card>
-            <CardHeader
-              title="Notificaciones inteligentes"
-              description="Elige qué tipo de alertas deseas recibir"
-              action={<Bell className="size-4 text-muted" aria-hidden="true" />}
-            />
-            <div className="space-y-2.5">
+              <CardHeader
+                title="Notificaciones inteligentes"
+                description="Elige qué tipo de alertas deseas recibir"
+                action={<Bell className="size-4 text-muted" aria-hidden="true" />}
+              />
+              <div className="mb-3">
+                <PushNotificationControls compact />
+              </div>
+              <div className="space-y-2.5">
               {(
                 [
                   {

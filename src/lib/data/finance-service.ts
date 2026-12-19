@@ -220,15 +220,20 @@ export interface FinanceWorkspaceData {
 }
 
 export async function fetchFinanceWorkspace(
-  supabase: SupabaseClient
+  supabase: SupabaseClient,
+  userIdOverride?: string
 ): Promise<FinanceWorkspaceData> {
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser();
+  let userId = userIdOverride;
+  if (!userId) {
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
 
-  if (authError || !user) {
-    throw new Error("Sesión no autenticada.");
+    if (authError || !user) {
+      throw new Error("Sesión no autenticada.");
+    }
+    userId = user.id;
   }
 
   const [
@@ -243,53 +248,53 @@ export async function fetchFinanceWorkspace(
     notifStatesRes,
     recurringRulesRes,
   ] = await Promise.all([
-    supabase.from("profiles").select("*").eq("id", user.id).maybeSingle(),
+    supabase.from("profiles").select("*").eq("id", userId).maybeSingle(),
     supabase
       .from("accounts")
       .select("*")
-      .eq("user_id", user.id)
+      .eq("user_id", userId)
       .order("created_at", { ascending: true }),
     supabase
       .from("transfers")
       .select("*")
-      .eq("user_id", user.id)
+      .eq("user_id", userId)
       .order("transferred_on", { ascending: false })
       .order("created_at", { ascending: false }),
     supabase
       .from("categories")
       .select("*")
-      .eq("user_id", user.id)
+      .eq("user_id", userId)
       .order("type", { ascending: true })
       .order("name", { ascending: true }),
     supabase
       .from("transactions")
       .select("*")
-      .eq("user_id", user.id)
+      .eq("user_id", userId)
       .order("occurred_on", { ascending: false })
       .order("created_at", { ascending: false }),
     supabase
       .from("budgets")
       .select("*")
-      .eq("user_id", user.id)
+      .eq("user_id", userId)
       .order("month", { ascending: false }),
     supabase
       .from("savings_goals")
       .select("*")
-      .eq("user_id", user.id)
+      .eq("user_id", userId)
       .order("created_at", { ascending: false }),
     supabase
       .from("user_preferences")
       .select("*")
-      .eq("user_id", user.id)
+      .eq("user_id", userId)
       .maybeSingle(),
     supabase
       .from("notification_states")
       .select("notification_key, status")
-      .eq("user_id", user.id),
+      .eq("user_id", userId),
     supabase
       .from("recurring_rules")
       .select("*")
-      .eq("user_id", user.id)
+      .eq("user_id", userId)
       .order("next_due_date", { ascending: true }),
   ]);
 
@@ -334,12 +339,12 @@ export async function fetchFinanceWorkspace(
   }
 
   return {
-    userId: user.id,
+    userId,
     profile: profileRes.data ? mapProfile(profileRes.data) : null,
     preferences:
       !prefsRes.error && prefsRes.data
-        ? mapUserPreferences(prefsRes.data, user.id)
-        : defaultUserPreferences(user.id),
+        ? mapUserPreferences(prefsRes.data, userId)
+        : defaultUserPreferences(userId),
     notificationStates,
     accounts: (accountsRes.data ?? []).map(mapAccount),
     transfers: transfersRes.error ? [] : (transfersRes.data ?? []).map(mapTransfer),

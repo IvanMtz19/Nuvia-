@@ -21,6 +21,7 @@ import {
 import { useFinanceWorkspace } from "@/lib/data/useFinanceWorkspace";
 import { cn } from "@/lib/utils/cn";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { PushNotificationControls } from "@/components/pwa/PushNotificationControls";
 import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 
@@ -138,6 +139,10 @@ export function NotificationsView() {
           {error}
         </div>
       ) : null}
+
+      <div className="mb-6">
+        <PushNotificationControls />
+      </div>
 
       <div className="mb-6 flex items-center gap-2">
         {(
