@@ -1,30 +1,41 @@
 @import "tailwindcss";
 
 :root {
-  --nuvia-bg: #f5f6f3;
+  --nuvia-bg: #f6f5f0;
+  --nuvia-bg-elevated: #fbfaf7;
   --nuvia-surface: #ffffff;
-  --nuvia-forest: #11382d;
-  --nuvia-primary: #174c3c;
-  --nuvia-secondary: #6fa386;
-  --nuvia-soft: #eaf2ed;
-  --nuvia-text: #19221c;
-  --nuvia-muted: #6e7872;
+  --nuvia-forest: #0f352b;
+  --nuvia-forest-deep: #09241d;
+  --nuvia-primary: #195e4a;
+  --nuvia-secondary: #6aa387;
+  --nuvia-mint: #8be0ba;
+  --nuvia-soft: #e9f3ee;
+  --nuvia-warm: #d89a4b;
+  --nuvia-warm-soft: #f7eedf;
+  --nuvia-text: #18211b;
+  --nuvia-muted: #647069;
   --nuvia-expense: #c85a5a;
-  --nuvia-border: #e3e7e4;
+  --nuvia-border: #e4e4dc;
 }
 
 @theme inline {
   --color-background: var(--nuvia-bg);
+  --color-elevated: var(--nuvia-bg-elevated);
   --color-surface: var(--nuvia-surface);
   --color-forest: var(--nuvia-forest);
+  --color-forest-deep: var(--nuvia-forest-deep);
   --color-primary: var(--nuvia-primary);
   --color-secondary: var(--nuvia-secondary);
+  --color-mint: var(--nuvia-mint);
   --color-soft: var(--nuvia-soft);
+  --color-warm: var(--nuvia-warm);
+  --color-warm-soft: var(--nuvia-warm-soft);
   --color-ink: var(--nuvia-text);
   --color-muted: var(--nuvia-muted);
   --color-expense: var(--nuvia-expense);
   --color-border: var(--nuvia-border);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
@@ -43,6 +54,11 @@ body {
   textarea {
     font-size: 16px !important;
   }
+}
+
+/* Tipografía display para títulos y cifras destacadas */
+.font-display {
+  font-family: var(--font-display);
 }
 
 /* Focus indicator accesible */
@@ -82,6 +98,6 @@ dialog:modal {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background-color: rgba(17, 56, 45, 0.38);
-  backdrop-filter: blur(3px);
+  background-color: rgba(9, 36, 29, 0.45);
+  backdrop-filter: blur(4px);
 }

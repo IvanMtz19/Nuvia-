@@ -4,13 +4,20 @@ import { cn } from "@/lib/utils/cn";
 interface CardProps {
   children: ReactNode;
   className?: string;
+  elevation?: "base" | "raised" | "tinted";
 }
 
-export function Card({ children, className }: CardProps) {
+export function Card({ children, className, elevation = "base" }: CardProps) {
   return (
     <div
       className={cn(
-        "rounded-2xl border border-border/90 bg-surface p-5 sm:p-6 shadow-[0_1px_2px_rgba(17,56,45,0.04),0_8px_20px_-10px_rgba(17,56,45,0.06)] transition-[box-shadow,border-color] duration-200",
+        "rounded-2xl border p-5 sm:p-6 transition-[box-shadow,border-color,transform] duration-200",
+        elevation === "base" &&
+          "border-border/80 bg-surface shadow-[0_1px_2px_rgba(15,53,43,0.04),0_8px_24px_-12px_rgba(15,53,43,0.08)]",
+        elevation === "raised" &&
+          "border-border/70 bg-surface shadow-[0_2px_6px_rgba(15,53,43,0.05),0_14px_32px_-12px_rgba(15,53,43,0.12)]",
+        elevation === "tinted" &&
+          "border-secondary/30 bg-gradient-to-br from-surface via-surface to-soft/50 shadow-[0_1px_3px_rgba(15,53,43,0.04),0_10px_24px_-12px_rgba(15,53,43,0.08)]",
         className
       )}
     >
@@ -40,7 +47,7 @@ export function CardHeader({
       )}
     >
       <div className="min-w-0">
-        <h2 className="text-[15px] font-semibold tracking-tight text-ink">
+        <h2 className="font-display text-[15.5px] font-semibold tracking-tight text-ink">
           {title}
         </h2>
         {description ? (

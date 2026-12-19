@@ -1,5 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
-  <rect width="192" height="192" rx="44" fill="#174C3C"/>
-  <path d="M52 132V60l52 72V60" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M126 132c18 0 28-14 28-36s-10-36-28-36" fill="none" stroke="#72A88A" stroke-width="14" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="nuvia192Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#195E4A"/>
+      <stop offset="100%" stop-color="#09241D"/>
+    </linearGradient>
+    <linearGradient id="nuvia192Leaf" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6AA387"/>
+      <stop offset="100%" stop-color="#8BE0BA"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="44" fill="url(#nuvia192Bg)"/>
+  <path d="M52 132V64c0-4 4-6 7-3l46 55V61" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M105 61c0-14 12-24 29-24 0 17-10 29-29 29" fill="none" stroke="url(#nuvia192Leaf)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="137" cy="128" r="8.5" fill="#D89A4B"/>
 </svg>

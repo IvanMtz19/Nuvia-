@@ -48,6 +48,7 @@ export function RecentTransactionsCard({
       {recent.length === 0 ? (
         <EmptyState
           icon={ArrowLeftRight}
+          illustration="transactions"
           title="Todavía no hay movimientos"
           description="Tus ingresos y gastos recientes aparecerán aquí con su cuenta, categoría y fecha."
           actionLabel="Ir a Movimientos"

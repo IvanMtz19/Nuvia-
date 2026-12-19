@@ -1,5 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" rx="116" fill="#174C3C"/>
-  <path d="M138 352V160l140 192V160" fill="none" stroke="#FFFFFF" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M336 352c48 0 74-38 74-96s-26-96-74-96" fill="none" stroke="#72A88A" stroke-width="36" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="nuviaBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#195E4A"/>
+      <stop offset="100%" stop-color="#09241D"/>
+    </linearGradient>
+    <linearGradient id="nuviaLeaf" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6AA387"/>
+      <stop offset="100%" stop-color="#8BE0BA"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="url(#nuviaBg)"/>
+  <!-- N + ascending growth stem -->
+  <path d="M138 352V172c0-10 12-15 19-7l124 146V162" fill="none" stroke="#FFFFFF" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Botanical leaf / upward arc -->
+  <path d="M281 162c0-36 32-64 78-64 0 46-28 78-78 78" fill="none" stroke="url(#nuviaLeaf)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Warm accent node -->
+  <circle cx="366" cy="342" r="22" fill="#D89A4B"/>
 </svg>

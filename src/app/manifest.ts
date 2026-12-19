@@ -2,14 +2,14 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Nuvia — Asistente financiero personal",
+    name: "Nuvia — Finanzas personales",
     short_name: "Nuvia",
     description:
       "Administra, proyecta y mejora tus finanzas personales con claridad y control.",
     start_url: "/",
     display: "standalone",
-    background_color: "#F5F6F3",
-    theme_color: "#11382D",
+    background_color: "#F6F5F0",
+    theme_color: "#0F352B",
     lang: "es",
     icons: [
       {
@@ -26,6 +26,12 @@ export default function manifest(): MetadataRoute.Manifest {
       },
       {
         src: "/icons/nuvia-512.svg",
+        sizes: "512x512",
+        type: "image/svg+xml",
+        purpose: "any",
+      },
+      {
+        src: "/icons/nuvia-maskable.svg",
         sizes: "512x512",
         type: "image/svg+xml",
         purpose: "maskable",

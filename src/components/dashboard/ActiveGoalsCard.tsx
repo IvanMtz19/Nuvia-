@@ -38,7 +38,8 @@ export function ActiveGoalsCard({
       {activeGoals.length === 0 ? (
         <EmptyState
           icon={Target}
-          title="No tienes metas de ahorro activas"
+          illustration="goals"
+          title="Aún no tienes metas, crea la primera"
           description="Define objetivos como un fondo de emergencia o un viaje y visualiza tu progreso paso a paso."
           actionLabel="Crear meta de ahorro"
           actionHref="/metas"
