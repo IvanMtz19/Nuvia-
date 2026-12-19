@@ -6,6 +6,7 @@ import {
   AlertTriangle,
   Bell,
   CalendarClock,
+  CheckCircle2,
   Plus,
   TrendingUp,
   Wallet,
@@ -21,7 +22,7 @@ import { buildFinancialProjections } from "@/lib/domain/projections";
 import { buildSmartNotifications } from "@/lib/domain/notifications";
 import type { NotificationStatus } from "@/lib/domain/types";
 import { useFinanceWorkspace } from "@/lib/data/useFinanceWorkspace";
-import { formatCurrency } from "@/lib/utils/format";
+import { formatCurrency, formatFullDate } from "@/lib/utils/format";
 import { cn } from "@/lib/utils/cn";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Card, CardHeader } from "@/components/ui/Card";
@@ -153,28 +154,26 @@ export function DashboardView() {
     data?.profile?.fullName?.trim() ||
     data?.profile?.email?.split("@")[0] ||
     null;
+  const headerSubtitle = formatFullDate(referenceDate, locale);
+  const hasGoals = savingsGoals.length > 0;
 
   return (
     <>
       <PageHeader
         title={greetingName ? `Hola, ${greetingName}` : "Inicio"}
-        subtitle={
-          summary.hasData
-            ? `Balance del mes: ${formatCurrency(summary.monthlyBalance, currency, locale)}`
-            : "Resumen general de tus finanzas personales"
-        }
+        subtitle={headerSubtitle}
         action={
           <div className="flex flex-wrap items-center gap-2.5">
             <Link
               href="/movimientos?tab=programados"
-              className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-border bg-surface px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:bg-background"
+              className="inline-flex min-h-10 items-center gap-2 rounded-[var(--radius-control)] border border-border-strong bg-surface px-3.5 py-2 text-sm font-medium text-ink shadow-[var(--shadow-card-flat)] transition-colors hover:bg-elevated"
             >
               <CalendarClock className="size-4 text-primary" aria-hidden="true" />
               <span>Programar periódico</span>
             </Link>
             <Link
               href="/movimientos"
-              className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-primary/90"
+              className="inline-flex min-h-10 items-center gap-2 rounded-[var(--radius-control)] bg-primary px-4 py-2 text-sm font-semibold text-white shadow-[var(--shadow-card-soft)] transition-colors hover:bg-forest"
             >
               <Plus className="size-4" aria-hidden="true" />
               <span>Registrar movimiento</span>
@@ -186,49 +185,52 @@ export function DashboardView() {
       {error ? (
         <div
           role="alert"
-          className="mb-6 rounded-xl border border-expense/30 bg-expense/10 px-4 py-3 text-sm text-expense"
+          className="mb-6 rounded-[var(--radius-control)] border border-expense/30 bg-expense-soft px-4 py-3 text-sm font-medium text-expense"
         >
           {error}
         </div>
       ) : null}
 
       {loading ? (
-        <div className="space-y-6 animate-pulse">
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-            <div className="h-56 rounded-2xl bg-forest/20 lg:col-span-5" />
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
-              {Array.from({ length: 4 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="h-26 rounded-2xl border border-border bg-surface"
-                />
-              ))}
+        <div className="animate-pulse space-y-6" aria-busy="true" aria-label="Cargando resumen">
+          <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
+            <div className="h-64 rounded-[var(--radius-card)] bg-forest/20 lg:col-span-5" />
+            <div className="flex flex-col gap-4 lg:col-span-7">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
+                <div className="h-32 rounded-[var(--radius-card)] border border-border-subtle bg-soft/60 sm:col-span-7" />
+                <div className="h-32 rounded-[var(--radius-card)] border border-border-subtle bg-warm-soft/60 sm:col-span-5" />
+              </div>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="h-28 rounded-[var(--radius-card)] border border-border-subtle bg-surface" />
+                <div className="h-28 rounded-[var(--radius-card)] border border-border-subtle bg-surface" />
+              </div>
             </div>
           </div>
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="h-72 rounded-2xl border border-border bg-surface lg:col-span-6" />
-            <div className="h-72 rounded-2xl border border-border bg-surface lg:col-span-6" />
+            <div className="h-72 rounded-[var(--radius-card)] border border-border-subtle bg-surface lg:col-span-7" />
+            <div className="h-72 rounded-[var(--radius-card)] border border-border-subtle bg-soft/50 lg:col-span-5" />
           </div>
         </div>
       ) : (
         <div className="space-y-6">
           <SummaryMetricsGrid
             summary={summary}
+            hasGoals={hasGoals}
             currency={currency}
             locale={locale}
           />
 
           {transactions.length === 0 ? (
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-              <FadeIn delay={0.08} className="lg:col-span-6">
-                <Card className="flex h-full flex-col">
+              <FadeIn delay={0.08} className="lg:col-span-5">
+                <Card elevation="tinted" className="flex h-full flex-col">
                   <CardHeader
                     title="Tus cuentas"
                     description="Saldo actual disponible por cuenta"
                     action={
                       <Link
                         href="/cuentas"
-                        className="text-sm font-medium text-primary hover:underline"
+                        className="inline-flex min-h-8 items-center rounded-full bg-surface px-3 py-1 text-xs font-semibold text-primary shadow-[var(--shadow-card-flat)] transition-colors hover:bg-primary hover:text-white"
                       >
                         Administrar
                       </Link>
@@ -245,22 +247,22 @@ export function DashboardView() {
                       className="flex-1"
                     />
                   ) : (
-                    <ul className="divide-y divide-border/70">
+                    <ul className="space-y-2.5">
                       {activeAccountsWithBalance.map(({ account, balance }) => (
                         <li
                           key={account.id}
-                          className="flex items-center justify-between py-3 first:pt-0 last:pb-0 text-sm"
+                          className="flex items-center justify-between rounded-xl bg-surface/85 px-3.5 py-3 text-sm shadow-[var(--shadow-card-flat)]"
                         >
-                          <span className="flex items-center gap-2.5 font-medium text-ink">
+                          <span className="flex items-center gap-2.5 font-semibold text-ink">
                             <span
-                              className="size-2.5 rounded-full"
+                              className="size-2.5 rounded-full ring-2 ring-white"
                               style={{ backgroundColor: account.color }}
                             />
                             {account.name}
                           </span>
                           <span
                             className={cn(
-                              "font-semibold tabular-nums",
+                              "font-display font-bold tracking-normal tabular-nums",
                               balance < 0 ? "text-expense" : "text-ink"
                             )}
                           >
@@ -273,9 +275,10 @@ export function DashboardView() {
                 </Card>
               </FadeIn>
 
-              <FadeIn delay={0.12} className="lg:col-span-6">
+              <FadeIn delay={0.12} className="lg:col-span-7">
                 <ActiveGoalsCard
                   goals={savingsGoals}
+                  savedBalance={summary.savedBalance}
                   currency={currency}
                   locale={locale}
                 />
@@ -313,6 +316,7 @@ export function DashboardView() {
                 <FadeIn delay={0.2} className="lg:col-span-5">
                   <ActiveGoalsCard
                     goals={savingsGoals}
+                    savedBalance={summary.savedBalance}
                     currency={currency}
                     locale={locale}
                   />
@@ -320,27 +324,27 @@ export function DashboardView() {
               </div>
 
               <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-                <FadeIn delay={0.24} className="lg:col-span-6">
-                  <Card className="flex h-full flex-col">
+                <FadeIn delay={0.24} className="lg:col-span-5">
+                  <Card elevation="subtle" className="flex h-full flex-col">
                     <CardHeader
                       title="Saldos de cuentas"
                       description="Disponibilidad actual por cuenta activa"
                       action={
                         <Link
                           href="/cuentas"
-                          className="text-sm font-medium text-primary hover:underline"
+                          className="inline-flex min-h-8 items-center rounded-full bg-surface px-3 py-1 text-xs font-semibold text-primary shadow-[var(--shadow-card-flat)] transition-colors hover:bg-primary hover:text-white"
                         >
                           Administrar
                         </Link>
                       }
                     />
-                    <ul className="divide-y divide-border/70">
+                    <ul className="space-y-2.5">
                       {activeAccountsWithBalance.map(({ account, balance }) => (
                         <li
                           key={account.id}
-                          className="flex items-center justify-between py-2.5 first:pt-0 last:pb-0 text-sm"
+                          className="flex items-center justify-between rounded-xl border border-border-subtle bg-surface px-3.5 py-2.5 text-sm shadow-[var(--shadow-card-flat)]"
                         >
-                          <span className="flex items-center gap-2.5 font-medium text-ink">
+                          <span className="flex items-center gap-2.5 font-semibold text-ink">
                             <span
                               className="size-2.5 rounded-full"
                               style={{ backgroundColor: account.color }}
@@ -349,7 +353,7 @@ export function DashboardView() {
                           </span>
                           <span
                             className={cn(
-                              "font-semibold tabular-nums",
+                              "font-display font-bold tracking-normal tabular-nums",
                               balance < 0 ? "text-expense" : "text-ink"
                             )}
                           >
@@ -361,60 +365,71 @@ export function DashboardView() {
                   </Card>
                 </FadeIn>
 
-                <FadeIn delay={0.28} className="lg:col-span-6">
-                  <Card className="flex h-full flex-col">
+                <FadeIn delay={0.28} className="lg:col-span-7">
+                  <Card elevation="base" className="flex h-full flex-col">
                     <CardHeader
                       title="Alertas de presupuestos"
                       description="Categorías cercanas al límite o excedidas este mes"
                       action={
                         <Link
                           href="/presupuestos"
-                          className="text-sm font-medium text-primary hover:underline"
+                          className="inline-flex min-h-8 items-center rounded-full bg-soft px-3 py-1 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-white"
                         >
                           Ver presupuestos
                         </Link>
                       }
                     />
                     {currentMonthAlerts.length === 0 ? (
-                      <div className="flex flex-1 items-center justify-center rounded-xl border border-dashed border-border bg-background/60 px-5 py-8 text-center">
-                        <p className="text-sm text-muted">
+                      <div className="flex flex-1 flex-col items-center justify-center gap-2 rounded-[var(--radius-card-sm)] border border-dashed border-secondary/35 bg-soft/45 px-5 py-8 text-center">
+                        <CheckCircle2
+                          className="size-6 text-primary"
+                          aria-hidden="true"
+                        />
+                        <p className="text-sm font-medium text-forest">
                           {budgets.length === 0
                             ? "Aún no tienes presupuestos configurados este mes."
                             : "Todos tus presupuestos del mes están bajo control."}
                         </p>
                       </div>
                     ) : (
-                      <ul className="space-y-3">
+                      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         {currentMonthAlerts.map((alert) => (
                           <li
                             key={alert.budget.id}
-                            className="rounded-xl border border-border bg-background/70 p-3.5"
+                            className={cn(
+                              "rounded-[var(--radius-card-sm)] border p-3.5",
+                              alert.isExceeded
+                                ? "border-expense/25 bg-expense-soft/60"
+                                : "border-warm/30 bg-warm-soft/70"
+                            )}
                           >
-                            <div className="flex items-center justify-between text-sm">
-                              <span className="flex items-center gap-2 font-medium text-ink">
+                            <div className="flex items-center justify-between gap-2 text-sm">
+                              <span className="flex min-w-0 items-center gap-2 font-semibold text-ink">
                                 <AlertTriangle
                                   className={cn(
-                                    "size-4",
+                                    "size-4 shrink-0",
                                     alert.isExceeded
                                       ? "text-expense"
-                                      : "text-amber-600"
+                                      : "text-warm-ink"
                                   )}
                                   aria-hidden="true"
                                 />
-                                {alert.category?.name ?? "Categoría"}
+                                <span className="truncate">
+                                  {alert.category?.name ?? "Categoría"}
+                                </span>
                               </span>
                               <span
                                 className={cn(
-                                  "font-semibold tabular-nums",
+                                  "font-display shrink-0 font-bold tabular-nums",
                                   alert.isExceeded
                                     ? "text-expense"
-                                    : "text-amber-700"
+                                    : "text-warm-ink"
                                 )}
                               >
                                 {alert.percentage}%
                               </span>
                             </div>
-                            <p className="mt-1 text-xs tabular-nums text-muted">
+                            <p className="mt-1.5 text-xs tabular-nums text-muted">
                               {formatCurrency(alert.spent, currency, locale)} de{" "}
                               {formatCurrency(
                                 alert.budget.limitAmount,
@@ -438,33 +453,33 @@ export function DashboardView() {
               {prefs?.showProjectionsOnDashboard &&
               projections.hasEnoughData ? (
                 <FadeIn delay={0.32} className="lg:col-span-6">
-                  <Card className="flex h-full flex-col">
+                  <Card elevation="tinted" className="flex h-full flex-col">
                     <CardHeader
                       title="Proyección a 3 meses"
                       description={`Ritmo neto promedio: ${formatCurrency(projections.averageMonthlyNet, currency, locale)}/mes`}
                       action={
                         <Link
                           href="/analisis"
-                          className="text-sm font-medium text-primary hover:underline"
+                          className="inline-flex min-h-8 items-center rounded-full bg-surface px-3 py-1 text-xs font-semibold text-primary shadow-[var(--shadow-card-flat)] transition-colors hover:bg-primary hover:text-white"
                         >
                           Ver análisis
                         </Link>
                       }
                     />
-                    <ul className="divide-y divide-border/70">
+                    <ul className="space-y-2.5">
                       {projections.points.map((pt) => (
                         <li
                           key={pt.monthKey}
-                          className="flex items-center justify-between py-2.5 first:pt-0 last:pb-0 text-sm"
+                          className="flex items-center justify-between rounded-xl bg-surface/85 px-3.5 py-2.5 text-sm shadow-[var(--shadow-card-flat)]"
                         >
-                          <span className="flex items-center gap-2 font-medium capitalize text-ink">
+                          <span className="flex items-center gap-2 font-semibold capitalize text-ink">
                             <TrendingUp
                               className="size-4 text-primary"
                               aria-hidden="true"
                             />
                             {pt.label}
                           </span>
-                          <span className="font-semibold tabular-nums text-primary">
+                          <span className="font-display font-bold tracking-normal tabular-nums text-primary">
                             {formatCurrency(
                               pt.projectedNetWorth,
                               currency,
@@ -488,14 +503,14 @@ export function DashboardView() {
                       : "lg:col-span-12"
                   }
                 >
-                  <Card className="flex h-full flex-col">
+                  <Card elevation="raised" className="flex h-full flex-col">
                     <CardHeader
                       title="Notificaciones inteligentes"
                       description="Alertas activas que requieren tu atención"
                       action={
                         <Link
                           href="/notificaciones"
-                          className="text-sm font-medium text-primary hover:underline"
+                          className="inline-flex min-h-8 items-center rounded-full bg-soft px-3 py-1 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-white"
                         >
                           Ver todas ({smartAlerts.length})
                         </Link>
@@ -505,17 +520,16 @@ export function DashboardView() {
                       {smartAlerts.slice(0, 3).map((alert) => (
                         <li
                           key={alert.key}
-                          className="flex items-start gap-3 rounded-xl border border-border bg-background/70 p-3 text-sm"
+                          className="flex items-start gap-3 rounded-[var(--radius-card-sm)] border border-border-subtle bg-elevated p-3.5 text-sm"
                         >
-                          <Bell
-                            className="mt-0.5 size-4 shrink-0 text-primary"
-                            aria-hidden="true"
-                          />
+                          <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-soft text-primary">
+                            <Bell className="size-4" aria-hidden="true" />
+                          </span>
                           <div className="min-w-0 flex-1">
-                            <p className="font-medium text-ink">
+                            <p className="font-semibold text-ink">
                               {alert.title}
                             </p>
-                            <p className="text-xs text-muted">
+                            <p className="mt-0.5 text-xs leading-relaxed text-muted">
                               {alert.message}
                             </p>
                           </div>

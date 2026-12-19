@@ -3,9 +3,10 @@
 import { PieChart as PieChartIcon } from "lucide-react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import type { CategoryExpenseSlice } from "@/lib/domain/types";
-import { formatCurrency } from "@/lib/utils/format";
+import { formatCompactCurrency, formatCurrency } from "@/lib/utils/format";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { CategoryBadgeIcon } from "@/components/dashboard/DashboardVisuals";
 
 const CATEGORICAL_PALETTE = [
   "#195E4A",
@@ -27,8 +28,10 @@ export function ExpenseBreakdownCard({
   currency = "MXN",
   locale = "es-MX",
 }: ExpenseBreakdownCardProps) {
+  const totalExpenses = data.reduce((sum, slice) => sum + slice.amount, 0);
+
   return (
-    <Card elevation="raised" className="flex h-full flex-col">
+    <Card elevation="tinted" className="flex h-full flex-col">
       <CardHeader
         title="Distribución de gastos"
         description="Gastos del mes agrupados por categoría"
@@ -44,18 +47,21 @@ export function ExpenseBreakdownCard({
           className="flex-1"
         />
       ) : (
-        <div className="flex flex-1 flex-col gap-4">
-          <div className="h-48 w-full">
+        <div className="flex flex-1 flex-col justify-between gap-4">
+          <div className="relative h-56 min-h-[224px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
+              <PieChart margin={{ top: 8, right: 8, bottom: 8, left: 8 }}>
                 <Pie
                   data={data}
                   dataKey="amount"
                   nameKey="categoryName"
-                  innerRadius={54}
-                  outerRadius={80}
+                  cx="50%"
+                  cy="50%"
+                  innerRadius="58%"
+                  outerRadius="82%"
                   paddingAngle={3}
-                  stroke="#FFFFFF"
+                  cornerRadius={5}
+                  stroke="rgba(255,255,255,0.9)"
                   strokeWidth={2}
                 >
                   {data.map((entry, idx) => (
@@ -73,17 +79,28 @@ export function ExpenseBreakdownCard({
                     formatCurrency(Number(value ?? 0), currency, locale)
                   }
                   contentStyle={{
-                    backgroundColor: "#FFFFFF",
-                    border: "1px solid #E4E4DC",
+                    backgroundColor: "#ffffff",
+                    border: "1px solid #e4e4dc",
                     borderRadius: "14px",
                     fontSize: "12px",
-                    boxShadow: "0 10px 24px -8px rgba(15,53,43,0.14)",
+                    boxShadow: "0 12px 28px -10px rgba(15,53,43,0.16)",
                   }}
                 />
               </PieChart>
             </ResponsiveContainer>
+
+            {/* Total central dentro de la dona */}
+            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
+              <span className="text-[11px] font-medium tracking-[0.04em] text-muted uppercase">
+                Total mes
+              </span>
+              <span className="font-display mt-0.5 text-lg font-bold tracking-normal tabular-nums text-ink sm:text-xl">
+                {formatCompactCurrency(totalExpenses, currency, locale)}
+              </span>
+            </div>
           </div>
-          <ul className="space-y-2">
+
+          <ul className="space-y-2.5">
             {data.slice(0, 4).map((slice, idx) => {
               const color =
                 CATEGORICAL_PALETTE[idx % CATEGORICAL_PALETTE.length] ||
@@ -91,18 +108,26 @@ export function ExpenseBreakdownCard({
               return (
                 <li
                   key={slice.categoryId}
-                  className="flex items-center justify-between text-sm"
+                  className="flex items-center justify-between gap-3 rounded-xl bg-surface/75 px-3 py-2 text-sm shadow-[var(--shadow-card-flat)]"
                 >
-                  <span className="flex items-center gap-2 text-ink">
-                    <span
-                      className="size-2.5 rounded-full"
-                      style={{ backgroundColor: color }}
+                  <div className="flex min-w-0 items-center gap-2.5">
+                    <CategoryBadgeIcon
+                      name={slice.categoryName}
+                      tintColor={color}
+                      size="sm"
                     />
-                    {slice.categoryName}
-                  </span>
-                  <span className="font-medium tabular-nums text-ink">
-                    {slice.percentage}%
-                  </span>
+                    <span className="truncate font-medium text-ink">
+                      {slice.categoryName}
+                    </span>
+                  </div>
+                  <div className="flex shrink-0 items-baseline gap-2.5 tabular-nums">
+                    <span className="text-xs font-medium text-muted">
+                      {formatCurrency(slice.amount, currency, locale)}
+                    </span>
+                    <span className="min-w-[2.5rem] text-right font-display text-xs font-bold text-ink">
+                      {slice.percentage}%
+                    </span>
+                  </div>
                 </li>
               );
             })}

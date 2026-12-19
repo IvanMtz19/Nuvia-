@@ -1,9 +1,12 @@
 @import "tailwindcss";
 
 :root {
+  /* Paleta base */
   --nuvia-bg: #f6f5f0;
   --nuvia-bg-elevated: #fbfaf7;
   --nuvia-surface: #ffffff;
+  --nuvia-surface-tint: #f3f8f5;
+  --nuvia-surface-warm: #fbf6ec;
   --nuvia-forest: #0f352b;
   --nuvia-forest-deep: #09241d;
   --nuvia-primary: #195e4a;
@@ -11,17 +14,52 @@
   --nuvia-mint: #8be0ba;
   --nuvia-soft: #e9f3ee;
   --nuvia-warm: #d89a4b;
+  --nuvia-warm-ink: #8f5f1e;
   --nuvia-warm-soft: #f7eedf;
   --nuvia-text: #18211b;
-  --nuvia-muted: #647069;
-  --nuvia-expense: #c85a5a;
+  --nuvia-muted: #55625b;
+  --nuvia-expense: #c24949;
+  --nuvia-expense-soft: #faeaea;
   --nuvia-border: #e4e4dc;
+  --nuvia-border-subtle: #eaeae2;
+  --nuvia-border-strong: #d5d8cf;
+
+  /* Radios centralizados */
+  --radius-card: 1.5rem;
+  --radius-card-sm: 1.125rem;
+  --radius-control: 0.875rem;
+  --radius-pill: 9999px;
+
+  /* Sombras en capas */
+  --shadow-card-flat: 0 1px 2px rgba(15, 53, 43, 0.04);
+  --shadow-card-soft:
+    0 1px 2px rgba(15, 53, 43, 0.04),
+    0 10px 28px -14px rgba(15, 53, 43, 0.09);
+  --shadow-card-elevated:
+    0 2px 4px rgba(15, 53, 43, 0.04),
+    0 16px 36px -14px rgba(15, 53, 43, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --shadow-card-hero:
+    0 22px 48px -18px rgba(9, 36, 29, 0.52),
+    0 4px 14px -4px rgba(9, 36, 29, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --shadow-card-hover:
+    0 4px 10px rgba(15, 53, 43, 0.06),
+    0 20px 42px -14px rgba(15, 53, 43, 0.16);
+
+  /* Degradados intencionales */
+  --gradient-hero: linear-gradient(135deg, #1b6550 0%, #0f352b 52%, #08201a 100%);
+  --gradient-surface-mint: linear-gradient(145deg, #ffffff 0%, #f3f9f5 62%, #e6f3ec 100%);
+  --gradient-surface-warm: linear-gradient(145deg, #ffffff 0%, #fcf7ee 60%, #f6ead4 100%);
+  --gradient-surface-rose: linear-gradient(145deg, #ffffff 0%, #fdf5f5 65%, #f9e8e8 100%);
 }
 
 @theme inline {
   --color-background: var(--nuvia-bg);
   --color-elevated: var(--nuvia-bg-elevated);
   --color-surface: var(--nuvia-surface);
+  --color-surface-tint: var(--nuvia-surface-tint);
+  --color-surface-warm: var(--nuvia-surface-warm);
   --color-forest: var(--nuvia-forest);
   --color-forest-deep: var(--nuvia-forest-deep);
   --color-primary: var(--nuvia-primary);
@@ -29,13 +67,17 @@
   --color-mint: var(--nuvia-mint);
   --color-soft: var(--nuvia-soft);
   --color-warm: var(--nuvia-warm);
+  --color-warm-ink: var(--nuvia-warm-ink);
   --color-warm-soft: var(--nuvia-warm-soft);
   --color-ink: var(--nuvia-text);
   --color-muted: var(--nuvia-muted);
   --color-expense: var(--nuvia-expense);
+  --color-expense-soft: var(--nuvia-expense-soft);
   --color-border: var(--nuvia-border);
+  --color-border-subtle: var(--nuvia-border-subtle);
+  --color-border-strong: var(--nuvia-border-strong);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
@@ -59,6 +101,31 @@ body {
 /* Tipografía display para títulos y cifras destacadas */
 .font-display {
   font-family: var(--font-display);
+}
+
+/* Elevación interactiva respetando prefers-reduced-motion */
+.nuvia-card-hover {
+  transition:
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nuvia-card-hover:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nuvia-card-hover:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Superficie hero con brillo superior sutil */
+.nuvia-hero-surface {
+  background: var(--gradient-hero);
+  box-shadow: var(--shadow-card-hero);
+  border-radius: var(--radius-card);
 }
 
 /* Focus indicator accesible */

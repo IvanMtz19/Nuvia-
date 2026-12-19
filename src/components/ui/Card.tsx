@@ -1,23 +1,38 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils/cn";
 
+export type CardElevation = "base" | "raised" | "tinted" | "warm" | "subtle";
+
 interface CardProps {
   children: ReactNode;
   className?: string;
-  elevation?: "base" | "raised" | "tinted";
+  elevation?: CardElevation;
+  interactive?: boolean;
 }
 
-export function Card({ children, className, elevation = "base" }: CardProps) {
+export function Card({
+  children,
+  className,
+  elevation = "base",
+  interactive = false,
+}: CardProps) {
   return (
     <div
       className={cn(
-        "rounded-2xl border p-5 sm:p-6 transition-[box-shadow,border-color,transform] duration-200",
+        "rounded-[var(--radius-card)] border p-5 sm:p-6",
+        interactive && "nuvia-card-hover",
+        !interactive &&
+          "transition-[box-shadow,border-color] duration-200",
         elevation === "base" &&
-          "border-border/80 bg-surface shadow-[0_1px_2px_rgba(15,53,43,0.04),0_8px_24px_-12px_rgba(15,53,43,0.08)]",
+          "border-border-subtle bg-surface shadow-[var(--shadow-card-soft)]",
         elevation === "raised" &&
-          "border-border/70 bg-surface shadow-[0_2px_6px_rgba(15,53,43,0.05),0_14px_32px_-12px_rgba(15,53,43,0.12)]",
+          "border-border/80 bg-surface shadow-[var(--shadow-card-elevated)]",
         elevation === "tinted" &&
-          "border-secondary/30 bg-gradient-to-br from-surface via-surface to-soft/50 shadow-[0_1px_3px_rgba(15,53,43,0.04),0_10px_24px_-12px_rgba(15,53,43,0.08)]",
+          "border-secondary/28 shadow-[var(--shadow-card-soft)] [background:var(--gradient-surface-mint)]",
+        elevation === "warm" &&
+          "border-warm/28 shadow-[var(--shadow-card-soft)] [background:var(--gradient-surface-warm)]",
+        elevation === "subtle" &&
+          "border-border-subtle bg-elevated shadow-[var(--shadow-card-flat)]",
         className
       )}
     >
@@ -47,11 +62,13 @@ export function CardHeader({
       )}
     >
       <div className="min-w-0">
-        <h2 className="font-display text-[15.5px] font-semibold tracking-tight text-ink">
+        <h2 className="font-display text-[16px] leading-snug font-semibold tracking-normal text-ink">
           {title}
         </h2>
         {description ? (
-          <p className="mt-0.5 text-xs sm:text-sm text-muted">{description}</p>
+          <p className="mt-1 text-xs leading-relaxed text-muted sm:text-[13px]">
+            {description}
+          </p>
         ) : null}
       </div>
       {action ? <div className="shrink-0">{action}</div> : null}
